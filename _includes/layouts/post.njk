@@ -8,6 +8,7 @@ layout: layouts/base.njk
 
 <ul class="post-metadata">
 	<li><time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time></li>
+	<li>{{ page.rawInput | readingTime }}</li>
 </ul>
 
 {%- if tags | filterTagList | length %}
