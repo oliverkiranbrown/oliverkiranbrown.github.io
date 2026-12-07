@@ -191,7 +191,9 @@ a[href]:hover, a[href]:active { color: var(--gray4); }
 .post-tag:hover { background: var(--gray3); }
 
 .post-metadata, .post-tags { list-style: none; padding: 0; margin: 0 0 0.5em; display: flex; gap: 0.5em; flex-wrap: wrap; }
-.post-metadata time { margin-right: 1em; }
+/* Date flush left, reading estimate flush right */
+.post-metadata { justify-content: space-between; }
+.post-metadata time { margin-right: 0; }
 
 .tag-filter-label { font-weight: bold; margin-right: 0.5em; }
 .tag-filter-dropdown { margin-bottom: 1em; padding: 0.4em; font-size: 1rem; }
@@ -273,6 +275,85 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 .markdown-alert-warning   { border-left-style: dashed; }
 .markdown-alert-caution   { border-left-width: 5px; border-left-color: var(--gray7); }
 
+/* ---------------------------------------------------------------
+   Footnotes (Obsidian `[^1]` syntax)
+   Adapted from hermit-tech.com: superscript references, a
+   hanging-indent list, and notes that expand inline when tapped.
+   --------------------------------------------------------------- */
+
+.footnote-ref { text-decoration: none; }
+.footnote-ref sup {
+	font-size: 0.75em;
+	line-height: 0;
+	position: relative;
+	top: -0.5em;
+	vertical-align: initial;
+}
+.footnote-ref:hover sup { color: var(--red); }
+
+.footnotes {
+	counter-reset: footnote;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	margin-top: 3rem;
+	text-align: left;
+}
+.footnotes::before {
+	border-top: 1px solid var(--gray6);
+	content: "";
+	display: block;
+	margin-bottom: 1.5rem;
+	width: 200px;
+}
+.footnotes-list { list-style: none; margin: 0; padding: 0; }
+.footnote-item {
+	counter-increment: footnote;
+	margin-bottom: 0.75rem;
+	padding-left: 1.75rem;
+	text-indent: -1.75rem;
+}
+.footnote-item::before {
+	content: counter(footnote) ".";
+	display: inline-block;
+	margin-right: 0.4rem;
+	text-align: right;
+	text-indent: 0;
+	width: 1.35rem;
+}
+/* markdown-it wraps each note in a <p>; keep it on the same line as the number */
+.footnote-item > p { display: inline; margin: 0; text-align: left; }
+.footnote-item > p + p { display: block; margin-top: 0.5rem; text-indent: 0; }
+
+.footnotes a[href^="#fnref"] { margin-left: 0.35rem; text-decoration: none; }
+
+/* Inline notes ---------------------------------------------------- */
+.sidenote {
+	display: none;
+	font-size: 0.875rem;
+	font-style: italic;
+	line-height: 1.5;
+	margin: 0.25rem 0 0.5rem 1.25rem;
+	text-align: left;
+}
+.sidenote.open { display: block; }
+.sidenote p { margin: 0; text-align: left; }
+.sidenote a[href^="#fnref"] { text-decoration: none; }
+.sidenote a[href^="#fnref"]:hover { color: var(--red); }
+
+/* JavaScript takes over the bottom list once the notes live inline */
+.js-footnotes .footnotes { display: none; }
+
+/* On a wide screen, show the notes in the margin like the reference site */
+@media (min-width: 1440px) {
+	.sidenote {
+		clear: right;
+		display: block;
+		float: right;
+		margin: 0 calc(-300px - 2.5rem) 0.5rem 0;
+		width: 300px;
+	}
+}
+
 /* Home Image */
 .photo-frame { position: relative; display: inline-block; }
 .photo-frame img { display: block; filter: grayscale(1) contrast(1.1); }
@@ -284,6 +365,7 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 	mix-blend-mode: multiply;
 	opacity: 0.17;
 }</style>
+		
 		
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -363,21 +445,21 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 <p>My partner in crime <a href="https://linktr.ee/Dom.howard_">Dom Howard</a> went on to study jazz at RCM after we finished in 2021 and he's utterly brilliant, go <a href="https://domhoward.bandcamp.com/album/all-the-paths-join-up-here">check him out</a>.</p>
 <div style="display: flex; align-items: top; gap: 2rem; max-width: 800px; margin: 2rem auto;">
   <div>
-    <picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fmusic%2Finflux_photo.jpg&width=2400&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fmusic%2Finflux_photo.jpg&width=2400&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fmusic%2Finflux_photo.jpg&width=2400&format=jpeg&via=transform" alt="Influx at the Junction 2021" width="2400" height="1597"></picture>
+    <picture><source type="image/avif" srcset="/music/UT5g9yPTUv-2400.avif"><source type="image/webp" srcset="/music/UT5g9yPTUv-2400.webp"><img loading="lazy" decoding="async" src="/music/UT5g9yPTUv-2400.jpeg" alt="Influx at the Junction 2021" width="2400" height="1597"></picture>
   </div>
 </div>
 <h3 id="the-karma-violets">The Karma Violets</h3>
 <p>The Karma Violets came together thanks to complete chance! I met the lovely <a href="https://www.instagram.com/wesley_ayres_music/">Wes Ayres</a> whilst working as a waiter at Peterhouse College, Cambridge, we got chatting music and decided to form a band. With the addition of the crazy mutual connection Ambrose de Soissons-Page (Wes' family friend who also happened to played the same <a href="https://www.lovemusichateracism.com/home/">LMHR</a> / <a href="https://www.repeatfanzine.co.uk/homepage.htm">REPEAT</a> gigs as me back in the day!), we completed this indie-rock trio. Lockdown couldn't stop us pumping out two EPs—have a listen <a href="https://karmaviolets.bandcamp.com/">here</a>.</p>
 <div style="display: flex; align-items: top; gap: 2rem; max-width: 800px; margin: 2rem auto;">
   <div>
-    <picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fmusic%2Fkv_photo.jpg&width=4898&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fmusic%2Fkv_photo.jpg&width=4898&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fmusic%2Fkv_photo.jpg&width=4898&format=jpeg&via=transform" alt="The Karma Violets 2019" width="4898" height="3265"></picture>
+    <picture><source type="image/avif" srcset="/music/uw3_Q1P4qQ-4898.avif"><source type="image/webp" srcset="/music/uw3_Q1P4qQ-4898.webp"><img loading="lazy" decoding="async" src="/music/uw3_Q1P4qQ-4898.jpeg" alt="The Karma Violets 2019" width="4898" height="3265"></picture>
   </div>
 </div>
 <h3 id="feed-the-mammoth">Feed the Mammoth</h3>
 <p>I headed off to University in 2021 and threw myself straight into the smorgasbord of musical madness that is <a href="https://www.instagram.com/warwickbandsoc/">Warwick BandSoc</a>. I played in a wacky variety of bands - shoutout to the angry garage punk of <a href="https://youtu.be/Jl_S9tzjVro?si=uPLFTgpQNBGDDSsO&amp;t=270">Domestic Love</a> and my good friends in <a href="https://www.instagram.com/sunnysidedownband/">Sunny Side Down</a>! Eventually, I decided to settle down and focus on Feed the Mammoth. We wrote <a href="https://www.youtube.com/channel/UCl9l2k9-kfGDI2H8EHLcG9Q">some tunes</a> I'm genuinely proud of and had a blast doing it!</p>
 <div style="display: flex; align-items: top; gap: 2rem; max-width: 800px; margin: 2rem auto;">
   <div>
-    <picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fmusic%2FCR1_photo.jpg&width=4318&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fmusic%2FCR1_photo.jpg&width=4318&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fmusic%2FCR1_photo.jpg&width=4318&format=jpeg&via=transform" alt="FTM Band Photo" width="4318" height="3455"></picture>
+    <picture><source type="image/avif" srcset="/music/BesRvC3NXw-4318.avif"><source type="image/webp" srcset="/music/BesRvC3NXw-4318.webp"><img loading="lazy" decoding="async" src="/music/BesRvC3NXw-4318.jpeg" alt="FTM Band Photo" width="4318" height="3455"></picture>
   </div>
 </div>
 <p>In my 3rd year at Warwick, I had the privilege of serving as president of BandSoc. University can be a lonely place, and in our world that so heavily incentivises the <em>individual</em> ('sort <em>yourself</em> out, increase <em>your own</em> following'), it was beautiful to help build a social structure which ties people together, forcing you to put your faith in others–in something bigger than yourself. I'll keep chasing that everywhere I go. Thanks BandSoc ❤️</p>
@@ -385,7 +467,7 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 <p>Current party-punk outfit based in Bristol. Lots of silliness and chaos—so good to play in a band without all that seriousness (and many goblins). Made our website <a href="../writing/deploying_nextjs_site_to_vps/">myself</a> too; check it out here: <a href="https://balloontomb.band">balloontomb.band</a>!</p>
 <div style="display: flex; align-items: top; gap: 2rem; max-width: 800px; margin: 2rem auto;">
   <div>
-    <picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fmusic%2Fbt.jpg&width=2738&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fmusic%2Fbt.jpg&width=2738&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fmusic%2Fbt.jpg&width=2738&format=jpeg&via=transform" alt="FTM Band Photo" width="2738" height="1825"></picture>
+    <picture><source type="image/avif" srcset="/music/_vnaM5AwlC-2738.avif"><source type="image/webp" srcset="/music/_vnaM5AwlC-2738.webp"><img loading="lazy" decoding="async" src="/music/_vnaM5AwlC-2738.jpeg" alt="FTM Band Photo" width="2738" height="1825"></picture>
   </div>
 </div>
 				</heading-anchors>
@@ -405,7 +487,7 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 			</p>
 		</footer>
 
-		<!-- This page `/music/` was built on 2026-09-27T13:00:32.715Z -->
-		<script type="module" src="/dist/adnw7mXoOQ.js"></script>
+		<!-- This page `/music/` was built on 2026-12-07T01:20:17.496Z -->
+		<script type="module" src="/dist/SasBGc8RsF.js"></script>
 	</body>
 </html>
