@@ -323,14 +323,15 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 }
 .sidenote.open { display: block; }
 .sidenote p { margin: 0; text-align: left; }
+.sidenote p + p { margin-top: 0.5rem; }
 .sidenote a[href^="#fnref"] { text-decoration: none; }
 .sidenote a[href^="#fnref"]:hover { color: var(--red); }
 
 /* JavaScript takes over the bottom list once the notes live inline */
 .js-footnotes .footnotes { display: none; }
 
-/* A note always renders inside the reading column, directly beneath the
-   reference it annotates — never floated into the right-hand margin. */
+/* A note always renders inside the reading column, as a block directly beneath
+   the paragraph that carries the reference — never floated into the margin. */
 
 /* Home Image */
 .photo-frame { position: relative; display: inline-block; }

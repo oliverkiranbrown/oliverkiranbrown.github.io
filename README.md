@@ -127,7 +127,7 @@ Parsing is handled by [`markdown-it-footnote`](https://github.com/markdown-it/ma
 - The `# Footnotes` heading is optional — it is stripped automatically, because the definitions are moved to the end of the rendered post. A document that merely mentions "footnotes" without containing any `[^x]:` definitions is left alone.
 - Numbering follows the order the references appear in the text, so a note referenced more than once keeps a single number while each reference gets its own back-link.
 - Write each note on a single line. The site sets `breaks: true`, so a source line that wraps becomes a hard line break in the output; a blank line followed by a four-space indent is what creates a second paragraph inside a note.
-- Tapping a reference expands the note inline, directly beneath the reference in the reading column — the note is never floated into the margin. Without JavaScript you get a styled numbered list at the end of the post instead — the enhancement lives in `js/footnotes.js` and the styles in `css/index.css`.
+- Tapping a reference expands the note in the reading column, directly beneath the paragraph that carries it — a multi-paragraph note renders as its own block, so it is never wedged through the middle of a sentence, and never floated into the margin. Without JavaScript you get a styled numbered list at the end of the post instead — the enhancement lives in `js/footnotes.js` and the styles in `css/index.css`.
 - Inline notes also work: `^[a note written directly in the text]`.
 
 ### Video
