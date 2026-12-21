@@ -168,6 +168,18 @@ a[href]:hover, a[href]:active { color: var(--gray4); }
 .postlist-item-active .postlist-link { font-weight: bold; }
 .post-number { font-weight: bold; color: var(--gray4); min-width: 2ch; }
 
+/* Numbered writing list: a fixed-width number column keeps one- and two-digit
+   numbers on the same line as their title, and dates aligned underneath it. */
+#post-list .postlist-item {
+	display: grid;
+	grid-template-columns: 3ch 1fr;
+	column-gap: 0.5em;
+	align-items: baseline;
+}
+#post-list .post-number { grid-area: 1 / 1; text-align: right; }
+#post-list .postlist-link { grid-area: 1 / 2; padding-left: 0; }
+#post-list .postlist-date { grid-area: 2 / 2; margin-left: 0; }
+
 .post-tag {
 	display: inline-flex; align-items: center; justify-content: center;
 	text-transform: capitalize; font-style: italic;
