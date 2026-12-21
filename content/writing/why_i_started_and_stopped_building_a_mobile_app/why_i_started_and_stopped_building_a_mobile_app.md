@@ -41,7 +41,9 @@ Because currently, our critical communications systems depend on a handful of mo
 
 1. Firstly, dependence is an **economic** threat. Just last month, Microsoft 365 went down for a full 24 hours, leaving millions unable to access critical services for their work. The cost of so many companies being locked into the Microsoft ecosystem? An [estimated 7 billion](https://www.infoworld.com/article/4249394/microsofts-outage-should-terrify-every-enterprise.html).
 
+
 2. Secondly, dependence is a **political** threat. In June 2025, when Trump was peeved at judges from the ICJ, he summarily ordered their communication provider, Microsoft, to suspend service access. The judges crucial data lives on Microsoft's servers in the US. And the US Cloud Act compels US Big Tech to hand over control at a whim. So these judges were locked out of the means of their own communication, unable to do their work. Caused by an unaccountable *political choice* rather than an IT failure.
+
 
 3. Finally, dependence is a **social** threat. Billions use Facebook to access niche communities online, to connect with far-away family, as a lens to view the world. But [numerous](https://gnet-research.org/2025/12/12/the-feed-that-shapes-us-extremism-and-adolescence-in-the-age-of-algorithms/) [studies](https://pubmed.ncbi.nlm.nih.gov/38051772/#:~:text=We%20do%20not,ideological%20extremity%20of&text=Although%20the%20proportion,of%20very-right%20users.) have shown [just how warped](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1523649/full) this feed can become. However, as much as you might *want* to leave, as long as your friends and family connect using these tools, you can't escape. Just like the companies locked into Microsoft Office's productivity suite, so too are individuals—clamped to these closed social media ecosystems.
 
@@ -66,7 +68,7 @@ Take the golden example of email. There's a single, defined, universal standard�
 
 The EU has already enabled this with chat. [Article Seven of the Digital Markets Act](https://digital-markets-act.ec.europa.eu/businesses-portal/messaging-interoperability_en) forced platforms to interoperate messaging. By prying to door open, Matrix could then build these *bridges* between different popular social networking sites, meaning different chat applications can all speak to each other, just like email. Just checkout *Beeper* to see this working in practice!
 
-But why stop at chat? Imagine Instagram, but with an algorithm that you can *choose*. Instead of being locked into their pig-trough of rage-bait and slop that optimises for attention, you could pick an [alternative algorithm](https://en.panoptykon.org/sites/default/files/2025-07/towards-algorithmic-pluralism-in-the-eu-policy_pvbt-discussion-paper_04072025.pdf). Perhaps, a feed of just the people you follow, sorted in reverse chronological order, with dials to select your interests, rather than those interests being inferred via surveillance[^4].
+But why stop at chat? Imagine Instagram, but with an algorithm that you can *choose*. Instead of being locked into their pig-trough of rage-bait and slop that optimises for attention, you could pick an [alternative algorithm](https://en.panoptykon.org/sites/default/files/2025-07/towards-algorithmic-pluralism-in-the-eu-policy_pvbt-discussion-paper_04072025.pdf). Perhaps, a feed of just the people you follow, sorted in reverse chronological order, with dials to select your interests, rather than those interests being inferred via surveillance[^1].
 
 ## Opening Up
 
@@ -92,9 +94,9 @@ This made things clear. If Kubernetes, DNS Records and comprehending the Matrix 
 A website for one of my bands made a perfect test-case. After a couple of months work [how the band site got built](/writing/deploying_nextjs_site_to_vps/), www.balloontomb.band was born.
 ## The Process
 
-This was an embodied, engaging process, because I learnt *so much* as I built[^5]. Yes, I leaned on *ChatGPT* heavily, but used it as a mentor and guide: rapidly teaching me the fundamentals, while always reading the underlying documentation to genuinely *understand*. 
+This was an embodied, engaging process, because I learnt *so much* as I built[^2]. Yes, I leaned on *ChatGPT* heavily, but used it as a mentor and guide: rapidly teaching me the fundamentals, while always reading the underlying documentation to genuinely *understand*. 
 
-I felt alive. I enjoyed the process. The friction of copy-pasting code snippets encouraged me to slow down. I even typed sections out *by hand*, character by character, to [properly think through the logic](https://ankursethi.com/blog/prevent-cognitive-debt-by-manually-retyping-llm-generated-code/). I was LLM-enabled, but still felt in-control. A true-centaur: using my fleshy hands to whip this powerful machine into line for *my* benefit[^6].
+I felt alive. I enjoyed the process. The friction of copy-pasting code snippets encouraged me to slow down. I even typed sections out *by hand*, character by character, to [properly think through the logic](https://ankursethi.com/blog/prevent-cognitive-debt-by-manually-retyping-llm-generated-code/). I was LLM-enabled, but still felt in-control. A true-centaur: using my fleshy hands to whip this powerful machine into line for *my* benefit[^3].
 
 ![Pasted image 20261220182623](./Pasted-image-20261220182623.png)
 
@@ -115,11 +117,12 @@ With the stack spun up, I pressed forward—still coding slowly, to understand�
 <video autoplay loop muted playsinline width="100%">
   <source src="./murmr_demo.mp4" type="video/mp4">
 </video>
+
 ## Leaning into the slop
 
 At this point, the 'hard stuff'—defining the tech stack, setting up the infrastructure, getting the first buttons working—was done. I'd worked slowly, by hand, understanding everything and was now moving into a period of 'just' feature implementation: adding maps, enabling settings configuration, making UI tweaks... that long backlog that needed to be churned through. Straight software engineering.
 
-And at that time (April 2026), ravings about Claude Code had reached a fever pitch[^1]. I had to try it out. And while at work, I had started adopting GitHub Copilot more cautiously, this project offered an opportunity to *really go ham* integrating LLMs into the development experience, pushing the tools to their limits.
+And at that time (April 2026), ravings about Claude Code had reached a fever pitch[^4]. I had to try it out. And while at work, I had started adopting GitHub Copilot more cautiously, this project offered an opportunity to *really go ham* integrating LLMs into the development experience, pushing the tools to their limits.
 
 So I did. And honestly? Superficially, the experience was incredible. Being able to speak into your phone, define a coding task, let Claude spin up a VM with the right permissions, clone the codebase, branch off main, plan and implement the request and then come back with the completed feature pushed, so you can review the PR in the GitHub app, all fired-off from my mobile? It's a delightful UX. And for a recovering [productivity-bro](https://productivitybro.com) , that busy-body feeling—firing off agents whilst you're on the loo—it's alluring. You're enticed to deliver *more* features with *less* time. It's the golden promise of AI, delivered, right?
 
@@ -137,7 +140,7 @@ For that search feature—in that spur-of-the-moment token-haze, as I furiously 
 
 But then to go back in and fix it? Before, the codebase was this little baby—I cared about every detail, the feel of every page, the cleanliness of my abstractions. But now, there was this new element. This lack of care, which I'd force-fed my own child, all in the name of 'productivity'. 
 
-In this search to increase my 'productivity', I'd divorced myself from my own work. And—perhaps necessarily—my intrinsic motivation to deliver this side-project just *collapsed*. While shitting out 30 features in a month might have felt efficient at the time, it introduced a carelessness into the codebase which would take serious work to clean out. This, combined with some other factors[^2], ground progress to a halt.
+In this search to increase my 'productivity', I'd divorced myself from my own work. And—perhaps necessarily—my intrinsic motivation to deliver this side-project just *collapsed*. While shitting out 30 features in a month might have felt efficient at the time, it introduced a carelessness into the codebase which would take serious work to clean out. This, combined with some other factors[^5], ground progress to a halt.
 ## My Lessons
 
 I'm a materialist. So, while job satisfaction is important, the moanings and moral aggrandisement of a disgruntled developer are ultimately subordinate to the tangible value a product delivers. So, if an LLM, post-trained on verifiable rewards inside a coding harness can help to deliver that value faster, then perhaps there's cause for celebration.
@@ -151,7 +154,7 @@ Unless you're whipping up a throwaway demo, you need to be able to discern the q
 
 This is particularly difficult for those at the start of their careers. Junior devs are no Boris Cherny, [conspicuously flaunting the 400 PRs](https://youtu.be/We7BZVKbCVw?si=DbSe-tywjOdRpU5e&t=982) they've smashed out in an Uber on their way to the office. We've not been top-devs in top-firms, sans-LLM-assistance, refining our expert judgement for years. You need to develop that sense of judgement to be able to properly guide these systems. Building up the layers, piece by piece.
 
-Because, if you appropriately ground and constrain your agents[^3], I think it's possible to have a *great* time using these tools. Instead of drowning in PR-reviews, acting as an accountability sink for the automata, you can experience a polite, measured uptick in productivity, without losing your mind. 
+Because, if you appropriately ground and constrain your agents, I think it's possible to have a *great* time using these tools. Instead of drowning in PR-reviews, acting as an accountability sink for the automata, you can experience a polite, measured uptick in productivity, without losing your mind. 
 #### 2. Bubble-wrap your agents
 
 Looking back at my naive use of Claude Code, I let a bull run through a china shop. I got addicted to the slop-machine, smashing out more features than I could properly review—a child, prioritising quick dopamine hits over the long-term health of my project.
@@ -164,7 +167,7 @@ To avoid this fate, constraints must be added. For example,
 - Gate code using [sloppiness metrics](https://earendil.com/posts/measuring-code-sloppiness/) to avoid redundancy
 - Thoroughly test (perhaps via CI)
 
-As long as you're understanding the architecture, rigorously testing outcomes and considering the long-term health of the codebase, then this productivity boost *can* work[^7].
+As long as you're understanding the architecture, rigorously testing outcomes and considering the long-term health of the codebase, then this productivity boost *can* work[^6].
 
 But why stop there? Some want to push LLMs further, building so called 'dark software factories', where issue triage, development, verification, testing, infrastructure and deployment are all rolled into a single, autonomous, integrated SDLC.
 
@@ -199,12 +202,15 @@ Finally, returning to that definition of meaningful work—joy from the process;
 
 So, in this age of slop-wading, programmers are learning a fact that's long been known to any product-minded individual: the code was never the hard part. *What* you build, and the *why* behind it matters more than ever.
 
-With that said, I'm pleased to be open-sourcing the repositories for *murmr*—an app to get you off your phone and socialising in-person. It's been quite the journey—learning how to slop, appropriately in this new era of programming—but I'm proud of what I've built and most importantly, the *why* behind it. 
+With that said, I'm pleased to be [open-sourcing the repositories](https://github.com/oliverkiranbrown/murmr-mobile-app) for *murmr*—an app to get you off your phone and socialising in-person. It's been quite the journey—learning how to slop, appropriately in this new era of programming—but I'm proud of what I've built and most importantly, the *why* behind it.
 
-[^1]: On reflection, it was the veritable quite before the shattering storm of '[Black October](https://en.wikipedia.org/wiki/Black_October_%28information_security%29)', when people really woke up to the power of LLM + coding harness.
-[^2]: Firstly, further market research uncovered some practically identical competitors, like Venga and Partiful (how had I not found them before!!!), proving that while the *idea* was a good one, others had got there first. And while the gap of an open-source alternative without surveillance remained, the material function of the app was already out there in the wild. Secondly, I'd bought a dirt-cheap, second-hand android and spare phone-number for (a) testing and (b) developing the WhatsApp bridge experience. But the phone's OS was too old to support the tools I needed so I needed to buy a *third phone*, ridiculous! Finally, sweet Bristol summer had landed and being outside, away from screens felt right...
-[^3]: For example, with [PR length limits](https://www.em-tools.io/engineering-metrics/pull-request-size), [aggressive linting](https://dart-falcon.jacobdevelops.com/linter/rules/max-lines-for-file) and [sloppiness metrics](https://earendil.com/posts/measuring-code-sloppiness/)
-[^4]: Instagram has started to add [some level of user customisability](https://about.instagram.com/blog/announcements/reels-algorithm-control), but stayed clear of any change to the core of the [addictive design patterns](https://irihs.ihs.ac.at/id/eprint/7369/11/wiesboeck-wang-et-al-2026-addict-addictive-design-digutal-consumer-technologies.pdf#:~:text=Our%20two%20case,Our%20two%20case&text=In%20concrete%20terms%2C,40%20high-risk%20elements.).
-[^5]: And I wrote about the process [here](/writing/deploying_nextjs_site_to_vps/)
-[^6]: For an excellent guide to reasoned AI-criticism, have a gander at [The Reverse Centaur's Guide to Life After AI](https://craphound.com/category/reversecentaur/), it slaps! 
-[^7]: But just keep an eye on that token bill! When VC-funding dries up and investors demand a return, you'll face the *real* costs of running these LLMs. So, regardless of whether you pay full-wack for the latest and greatest from an American frontier lab, or count your pennies using a cut-throat inference provider running open-weight Chinese models on sovereign GPUs, you'll have to pay those *real* electricity and water costs *somehow*.
+[^1]: Instagram has started to add [some level of user customisability](https://about.instagram.com/blog/announcements/reels-algorithm-control), but stayed clear of any change to the core of the [addictive design patterns](https://irihs.ihs.ac.at/id/eprint/7369/11/wiesboeck-wang-et-al-2026-addict-addictive-design-digutal-consumer-technologies.pdf#:~:text=Our%20two%20case,Our%20two%20case&text=In%20concrete%20terms%2C,40%20high-risk%20elements.).
+[^2]: And I wrote about the process [here](/writing/deploying_nextjs_site_to_vps/)
+[^3]: For an excellent guide to reasoned AI-criticism, have a gander at [The Reverse Centaur's Guide to Life After AI](https://craphound.com/category/reversecentaur/), it slaps! 
+[^4]: On reflection, it was the veritable quite before the shattering storm of '[Black October](https://en.wikipedia.org/wiki/Black_October_%28information_security%29)', when people really woke up to the power of LLM + coding harness.
+[^5]: Firstly, further market research uncovered some practically identical competitors, like [Venga](https://venga.app) and [Partiful](https://partiful.com) (how had I not found them before!!!), proving that while the *idea* was a good one, others had got there first. And while the gap of an open-source alternative without surveillance remained, the material function of the app was already existed, reducing that 'first-to-market' incentive.
+
+    Secondly, I'd bought a dirt-cheap, second-hand android and spare phone-number for (a) testing and (b) developing the WhatsApp bridge experience. But the phone's OS was too old to support the tools I needed so I needed to buy a *third phone*, ridiculous! 
+
+    Finally, sweet Bristol summer had landed and being outside, away from screens felt right...
+[^6]: But just keep an eye on that token bill! When VC-funding dries up and investors demand a return, you'll face the *real* costs of running these LLMs. So, regardless of whether you pay full-wack for the latest and greatest from an American frontier lab, or count your pennies using a cut-throat inference provider running open-weight Chinese models on sovereign GPUs, you'll have to pay those *real* electricity and water costs *somehow*.

@@ -83,6 +83,11 @@ html { overflow-y: scroll; }
 p { line-height: 1.5; text-align: justify; }
 p:last-child { margin-bottom: 0; }
 h2, h3, h4, li { text-align: left; line-height: 1.5; }
+
+/* Loose list items — written with a blank line between them, so markdown wraps
+   each one in a <p> — keep the gap between them. The `main :first-child` reset
+   above would otherwise collapse it away. Tight lists (no <p>) stay compact. */
+main li:not(.footnote-item) > p:first-child { margin-top: 1em; }
 main :first-child { margin-top: 0; }
 main, footer p { padding: 1rem; text-align: center; }
 
@@ -278,7 +283,8 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 /* ---------------------------------------------------------------
    Footnotes (Obsidian `[^1]` syntax)
    Adapted from hermit-tech.com: superscript references, a
-   hanging-indent list, and notes that expand inline when tapped.
+   hanging-indent list at the end of the post, and the same notes
+   expanding inline beneath their paragraph when tapped.
    --------------------------------------------------------------- */
 
 .footnote-ref { text-decoration: none; }
@@ -294,16 +300,23 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 .footnotes {
 	counter-reset: footnote;
 	font-size: 0.875rem;
+	font-style: italic;
 	line-height: 1.5;
-	margin-top: 3rem;
+	margin-top: 2.5rem;
 	text-align: left;
 }
 .footnotes::before {
 	border-top: 1px solid var(--gray6);
 	content: "";
 	display: block;
-	margin-bottom: 1.5rem;
+	margin-bottom: 1.25rem;
 	width: 200px;
+}
+.footnotes-title {
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 700;
+	margin: 0 0 1rem;
 }
 .footnotes-list { list-style: none; margin: 0; padding: 0; }
 .footnote-item {
@@ -337,22 +350,13 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 }
 .sidenote.open { display: block; }
 .sidenote p { margin: 0; text-align: left; }
+.sidenote p + p { margin-top: 0.5rem; }
 .sidenote a[href^="#fnref"] { text-decoration: none; }
 .sidenote a[href^="#fnref"]:hover { color: var(--red); }
 
-/* JavaScript takes over the bottom list once the notes live inline */
-.js-footnotes .footnotes { display: none; }
-
-/* On a wide screen, show the notes in the margin like the reference site */
-@media (min-width: 1440px) {
-	.sidenote {
-		clear: right;
-		display: block;
-		float: right;
-		margin: 0 calc(-300px - 2.5rem) 0.5rem 0;
-		width: 300px;
-	}
-}
+/* Inline notes and the end-of-post list both show: tap a reference to read the
+   note in place, or read them all collected at the bottom. A note always renders
+   inside the reading column — never floated into the margin. */
 
 /* Home Image */
 .photo-frame { position: relative; display: inline-block; }
@@ -474,7 +478,7 @@ pre[class*="language-diff-"] {
 </blockquote>
 <p>So I refreshed and condensed that longer piece, made a submission, and it's now live! Go check it out here: <a href="https://www.ithoughtaboutthatalot.com/2025/hair-loss-and-masculinity"><em>In 2025, I thought a lot about hairloss and masculinity</em></a>.</p>
 <p>Here's to owning it in 2026, and spending alot less on shampoo than these fellas!!!</p>
-<p><picture><source type="image/avif" srcset="/writing/hairloss_and_masculinity/L1NE-YUVHz-4680.avif"><source type="image/webp" srcset="/writing/hairloss_and_masculinity/L1NE-YUVHz-4680.webp"><img loading="lazy" decoding="async" src="/writing/hairloss_and_masculinity/L1NE-YUVHz-4680.jpeg" alt="Bald me!" width="4680" height="3744"></picture></p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fhairloss_and_masculinity%2Fthunderbolt_balloon_tomb.jpg&width=4680&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fhairloss_and_masculinity%2Fthunderbolt_balloon_tomb.jpg&width=4680&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fhairloss_and_masculinity%2Fthunderbolt_balloon_tomb.jpg&width=4680&format=jpeg&via=transform" alt="Bald me!" width="4680" height="3744"></picture></p>
 <p>📷 <a href="https://www.instagram.com/itsmaks_ko/">@itsmaks_ko</a></p>
 
 
@@ -495,7 +499,7 @@ pre[class*="language-diff-"] {
 			</p>
 		</footer>
 
-		<!-- This page `/writing/hairloss_and_masculinity/` was built on 2026-12-07T01:20:17.496Z -->
-		<script type="module" src="/dist/SasBGc8RsF.js"></script>
+		<!-- This page `/writing/hairloss_and_masculinity/` was built on 2026-12-21T23:23:53.881Z -->
+		<script type="module" src="/dist/pWUdqv-DQf.js"></script>
 	</body>
 </html>
