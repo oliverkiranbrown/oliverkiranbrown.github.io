@@ -1,7 +1,7 @@
 ---
 title: Why I started (and stopped) building a mobile app
-description: A year building a mobile app by hand, and what agentic development did to it.
-tags: ['Writing', 'Coding', 'ML']
+description: What I've spent much time this year building, how agentic development affected the process / me and some lessons learned
+tags: ['Writing', 'Coding']
 date: 2026-12-21
 layout: layouts/post.njk
 eleventyNavigation:
@@ -205,7 +205,7 @@ So, in this age of slop-wading, programmers are learning a fact that's long been
 With that said, I'm pleased to be [open-sourcing the repositories](https://github.com/oliverkiranbrown/murmr-mobile-app) for *murmr*—an app to get you off your phone and socialising in-person. It's been quite the journey—learning how to slop, appropriately in this new era of programming—but I'm proud of what I've built and most importantly, the *why* behind it.
 
 [^1]: Instagram has started to add [some level of user customisability](https://about.instagram.com/blog/announcements/reels-algorithm-control), but stayed clear of any change to the core of the [addictive design patterns](https://irihs.ihs.ac.at/id/eprint/7369/11/wiesboeck-wang-et-al-2026-addict-addictive-design-digutal-consumer-technologies.pdf#:~:text=Our%20two%20case,Our%20two%20case&text=In%20concrete%20terms%2C,40%20high-risk%20elements.).
-[^2]: And I wrote about the process [here](/writing/deploying_nextjs_site_to_vps/)
+[^2]: Checkout [this blogpost](/writing/deploying_nextjs_site_to_vps/) for a write-up of the process [here](/writing/deploying_nextjs_site_to_vps/)
 [^3]: For an excellent guide to reasoned AI-criticism, have a gander at [The Reverse Centaur's Guide to Life After AI](https://craphound.com/category/reversecentaur/), it slaps! 
 [^4]: On reflection, it was the veritable quite before the shattering storm of '[Black October](https://en.wikipedia.org/wiki/Black_October_%28information_security%29)', when people really woke up to the power of LLM + coding harness.
 [^5]: Firstly, further market research uncovered some practically identical competitors, like [Venga](https://venga.app) and [Partiful](https://partiful.com) (how had I not found them before!!!), proving that while the *idea* was a good one, others had got there first. And while the gap of an open-source alternative without surveillance remained, the material function of the app already existed, reducing that 'first-to-market' incentive.
