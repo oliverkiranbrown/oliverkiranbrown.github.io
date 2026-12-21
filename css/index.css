@@ -69,6 +69,11 @@ html { overflow-y: scroll; }
 p { line-height: 1.5; text-align: justify; }
 p:last-child { margin-bottom: 0; }
 h2, h3, h4, li { text-align: left; line-height: 1.5; }
+
+/* Loose list items — written with a blank line between them, so markdown wraps
+   each one in a <p> — keep the gap between them. The `main :first-child` reset
+   above would otherwise collapse it away. Tight lists (no <p>) stay compact. */
+main li:not(.footnote-item) > p:first-child { margin-top: 1em; }
 main :first-child { margin-top: 0; }
 main, footer p { padding: 1rem; text-align: center; }
 
