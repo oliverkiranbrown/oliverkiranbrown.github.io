@@ -264,7 +264,8 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 /* ---------------------------------------------------------------
    Footnotes (Obsidian `[^1]` syntax)
    Adapted from hermit-tech.com: superscript references, a
-   hanging-indent list, and notes that expand inline when tapped.
+   hanging-indent list at the end of the post, and the same notes
+   expanding inline beneath their paragraph when tapped.
    --------------------------------------------------------------- */
 
 .footnote-ref { text-decoration: none; }
@@ -280,16 +281,23 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 .footnotes {
 	counter-reset: footnote;
 	font-size: 0.875rem;
+	font-style: italic;
 	line-height: 1.5;
-	margin-top: 3rem;
+	margin-top: 2.5rem;
 	text-align: left;
 }
 .footnotes::before {
 	border-top: 1px solid var(--gray6);
 	content: "";
 	display: block;
-	margin-bottom: 1.5rem;
+	margin-bottom: 1.25rem;
 	width: 200px;
+}
+.footnotes-title {
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 700;
+	margin: 0 0 1rem;
 }
 .footnotes-list { list-style: none; margin: 0; padding: 0; }
 .footnote-item {
@@ -327,11 +335,9 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 .sidenote a[href^="#fnref"] { text-decoration: none; }
 .sidenote a[href^="#fnref"]:hover { color: var(--red); }
 
-/* JavaScript takes over the bottom list once the notes live inline */
-.js-footnotes .footnotes { display: none; }
-
-/* A note always renders inside the reading column, as a block directly beneath
-   the paragraph that carries the reference — never floated into the margin. */
+/* Inline notes and the end-of-post list both show: tap a reference to read the
+   note in place, or read them all collected at the bottom. A note always renders
+   inside the reading column — never floated into the margin. */
 
 /* Home Image */
 .photo-frame { position: relative; display: inline-block; }

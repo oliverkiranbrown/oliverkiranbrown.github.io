@@ -1,10 +1,10 @@
 // Footnotes — progressive enhancement.
 //
-// Markdown first renders as a classic list of footnotes at the bottom of the
-// page. Here we move each note into the text, as a block directly beneath the
-// paragraph that carries the reference, and let you tap the reference to show
-// or hide the note. Once this script runs the bottom list is hidden via
-// `html.js-footnotes` (see the footnote section in css/index.css).
+// Markdown renders the notes as a numbered list at the end of the post. This
+// script also moves each note into the text, as a block directly beneath the
+// paragraph that carries the reference, and lets you tap the reference to show
+// or hide it. The end-of-post list stays visible; `html.js-footnotes` marks
+// that the enhancement is active.
 (function () {
 	const refs = document.querySelectorAll("a.footnote-ref[href^='#fn:']");
 	if (!refs.length) return;

@@ -125,6 +125,7 @@ The `## Footnotes` heading is stripped automatically, so it can stay where it is
 - **One line per note.** This site sets `breaks: true`, so a source line that wraps becomes a hard `<br>` in the middle of the rendered sentence. The prep script joins wrapped note lines for you.
 - **A second paragraph** needs a blank line and a four-space indent, not just an indent.
 - **Multi-paragraph notes render as a block** directly beneath the paragraph that carries the reference; the renderer never splits a sentence to insert a note, so a long note simply sits under the whole paragraph.
+- **Every note also appears in a numbered list under a `Footnotes` heading at the end of the post**, always — so nothing is hidden behind a tap.
 
 Worth knowing when the numbers look wrong: the displayed number follows the order the references appear in the text, not the label written, so a `[^4]` referenced before `[^3]` shows as `3`. A note referenced twice keeps one number and gets a back-link per reference. Inline notes (`^[like this]`) are also supported.
 
