@@ -83,6 +83,11 @@ html { overflow-y: scroll; }
 p { line-height: 1.5; text-align: justify; }
 p:last-child { margin-bottom: 0; }
 h2, h3, h4, li { text-align: left; line-height: 1.5; }
+
+/* Loose list items — written with a blank line between them, so markdown wraps
+   each one in a <p> — keep the gap between them. The `main :first-child` reset
+   above would otherwise collapse it away. Tight lists (no <p>) stay compact. */
+main li:not(.footnote-item) > p:first-child { margin-top: 1em; }
 main :first-child { margin-top: 0; }
 main, footer p { padding: 1rem; text-align: center; }
 
@@ -182,6 +187,18 @@ a[href]:hover, a[href]:active { color: var(--gray4); }
 .postlist-item-active .postlist-link { font-weight: bold; }
 .post-number { font-weight: bold; color: var(--gray4); min-width: 2ch; }
 
+/* Numbered writing list: a fixed-width number column keeps one- and two-digit
+   numbers on the same line as their title, and dates aligned underneath it. */
+#post-list .postlist-item {
+	display: grid;
+	grid-template-columns: 3ch 1fr;
+	column-gap: 0.5em;
+	align-items: baseline;
+}
+#post-list .post-number { grid-area: 1 / 1; text-align: right; }
+#post-list .postlist-link { grid-area: 1 / 2; padding-left: 0; }
+#post-list .postlist-date { grid-area: 2 / 2; margin-left: 0; }
+
 .post-tag {
 	display: inline-flex; align-items: center; justify-content: center;
 	text-transform: capitalize; font-style: italic;
@@ -278,7 +295,8 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 /* ---------------------------------------------------------------
    Footnotes (Obsidian `[^1]` syntax)
    Adapted from hermit-tech.com: superscript references, a
-   hanging-indent list, and notes that expand inline when tapped.
+   hanging-indent list at the end of the post, and the same notes
+   expanding inline beneath their paragraph when tapped.
    --------------------------------------------------------------- */
 
 .footnote-ref { text-decoration: none; }
@@ -294,16 +312,23 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 .footnotes {
 	counter-reset: footnote;
 	font-size: 0.875rem;
+	font-style: italic;
 	line-height: 1.5;
-	margin-top: 3rem;
+	margin-top: 2.5rem;
 	text-align: left;
 }
 .footnotes::before {
 	border-top: 1px solid var(--gray6);
 	content: "";
 	display: block;
-	margin-bottom: 1.5rem;
+	margin-bottom: 1.25rem;
 	width: 200px;
+}
+.footnotes-title {
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 700;
+	margin: 0 0 1rem;
 }
 .footnotes-list { list-style: none; margin: 0; padding: 0; }
 .footnote-item {
@@ -337,22 +362,13 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 }
 .sidenote.open { display: block; }
 .sidenote p { margin: 0; text-align: left; }
+.sidenote p + p { margin-top: 0.5rem; }
 .sidenote a[href^="#fnref"] { text-decoration: none; }
 .sidenote a[href^="#fnref"]:hover { color: var(--red); }
 
-/* JavaScript takes over the bottom list once the notes live inline */
-.js-footnotes .footnotes { display: none; }
-
-/* On a wide screen, show the notes in the margin like the reference site */
-@media (min-width: 1440px) {
-	.sidenote {
-		clear: right;
-		display: block;
-		float: right;
-		margin: 0 calc(-300px - 2.5rem) 0.5rem 0;
-		width: 300px;
-	}
-}
+/* Inline notes and the end-of-post list both show: tap a reference to read the
+   note in place, or read them all collected at the bottom. A note always renders
+   inside the reading column — never floated into the margin. */
 
 /* Home Image */
 .photo-frame { position: relative; display: inline-block; }
@@ -478,7 +494,7 @@ pre[class*="language-diff-"] {
 <p>It's obvious that Web 2.0 has been a disaster. The <a href="https://www.anxiousgeneration.com/research/HaidtRausch_WHR_2026_Jan14.pdf">kids are depressed and anxious</a>. Your Mum is <a href="https://pubmed.ncbi.nlm.nih.gov/33550200/#:~:text=Subgroup%20analysis%20and,differ%20by%20classification&amp;text=The%20meta-analysis%20involved,seven%20world%20regions.">addicted to Facebook reels</a>. You <a href="https://journals.sagepub.com/doi/10.1177/00332941261450856">lose an evening to rot</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13732205/#:~:text=The%20overall%20time,boys%20back%20in%E2%80%A6">forget to go outside</a>. Big Tech has <a href="https://www.un.org/sites/un2.un.org/files/attention_economy_feb.pdf">colonised our attention for profit</a>. Clearly something about our digital lives needs to change.</p>
 <p>So, when a non-technical friend proposed an app focused on getting you <em>off</em> your phone, into the real world, socialising with your friends, I jumped at the chance to use (and develop) my technical skills for good. To help re-build the internet as it was meant to be: fostering human connection rather than smothering it.</p>
 <p>We settled on the name <em>murmr</em>. Think a murmuration of starlings. The idea is simple: an events app for mates. Send a link for any occasion—walks, dinners, footie in the park. An idea to an invite without the faff of a thousand group-chats or countless individual DMs across fractured messaging apps.</p>
-<p><img src="content/writing/why_i_started_and_stopped_building_a_mobile_app/murmuration-1.jpg" alt="murmuration 1"></p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fmurmuration-1.jpg&width=1800&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fmurmuration-1.jpg&width=1800&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fmurmuration-1.jpg&width=1800&format=jpeg&via=transform" alt="murmuration 1" width="1800" height="1200"></picture></p>
 <p><code>Credit: https://sorensolkaer.shop/</code></p>
 <p>After a beautiful period of vision-alignment, the overarching goals were set. I then delved into research. What would a values-aligned tech-stack look like?</p>
 <h2 id="the-stack">The Stack</h2>
@@ -499,7 +515,7 @@ pre[class*="language-diff-"] {
 <h2 id="the-walls">The Walls</h2>
 <p>Tech companies have spent the last 20 years carefully constructing a walled garden around their users. You've been tempted in with treats, unaware that the drawbridge has been pulled up behind you.</p>
 <p>Consider the modern chat applications. It's a maze. Some communities use Slack, others use Whatsapp; some friends message on Instagram, others on Facebook or Snapchat. The same concept—communication—split up into incompatible empires.</p>
-<p><img src="content/writing/why_i_started_and_stopped_building_a_mobile_app/Pasted-image-20261122093147.png" alt="Pasted image 20261122093147"></p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122093147.png&width=740&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122093147.png&width=740&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122093147.png&width=740&format=png&via=transform" alt="Pasted image 20261122093147" width="740" height="536"></picture></p>
 <p>So, when Microsoft's servers go down, stopping you from working; when a political storm disables your teams access; or when you want to leave social media but you simply can't because your friends stubbornly remain, you're at peril in these different scenarios because you've been lured into these walled gardens with no means of escape.</p>
 <h2 id="breaking-out">Breaking out</h2>
 <p>In the walled garden, the relationship between a <em>service</em> and the <em>provider</em> of that service has been linked inextricably. To break out, you need to break <em>open</em> that iron-clad bond. Concretely, when you want to access a particular service (say chat), there should be a plethora of providers. And all these providers must be able to speak to each other; they must be able to <em>interoperate</em>.</p>
@@ -513,7 +529,7 @@ pre[class*="language-diff-"] {
 <h2 id="the-build">The Build</h2>
 <h4 id="pre-requisites">Pre-requisites</h4>
 <p>Stemming from that fundamental principle of <em>openness</em>, Matrix has open-sourced the code required to spin up their full communication stack: the <a href="https://github.com/element-hq/ess-helm?tab=readme-ov-file">Element Server Suite</a>. But skimming the repo's setup instructions gave me that familiar, <em>deliciously</em> terrifying feeling of intellectual collapse. I had <em>no idea</em> what was going on. Helm charts? Kubernetes? DNS records? TCP? I was a maths noob with no experience spinning up infrastructure and exposing it to the public web...</p>
-<p><img src="content/writing/why_i_started_and_stopped_building_a_mobile_app/Pasted-image-20261122094301.png" alt="Pasted image 20261122094301"></p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122094301.png&width=1352&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122094301.png&width=1352&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122094301.png&width=1352&format=png&via=transform" alt="Pasted image 20261122094301" width="1352" height="1168"></picture></p>
 <p>But I'd been here before. I distinctly remember looking at that those A-Level formulae sheets and asking <em>'what the hell do any of these symbols mean?!?!'</em> But, if fired-up with curiosity, if you put in the hours of diligent, hard work, you get there. The mist clears.</p>
 <p>Again, studying maths at Uni, bamboozled in a lecture, asking, <em>'what the HELL is going on here?!?!'</em> But you put in the work, the mist clears and you discover a beauty that was previously hidden to you.</p>
 <p>You learn that complex technical structures are broken down into layers of abstraction. You start by proving simple building blocks and slowly piece them together. So, to understand a new topic, you simply peer one layer down, and explore.</p>
@@ -522,13 +538,13 @@ pre[class*="language-diff-"] {
 <h2 id="the-process">The Process</h2>
 <p>This was an embodied, engaging process, because I learnt <em>so much</em> as I built<a id="fnref:2" href="#fn:2" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>2</sup></a>. Yes, I leaned on <em>ChatGPT</em> heavily, but used it as a mentor and guide: rapidly teaching me the fundamentals, while always reading the underlying documentation to genuinely <em>understand</em>.</p>
 <p>I felt alive. I enjoyed the process. The friction of copy-pasting code snippets encouraged me to slow down. I even typed sections out <em>by hand</em>, character by character, to <a href="https://ankursethi.com/blog/prevent-cognitive-debt-by-manually-retyping-llm-generated-code/">properly think through the logic</a>. I was LLM-enabled, but still felt in-control. A true-centaur: using my fleshy hands to whip this powerful machine into line for <em>my</em> benefit<a id="fnref:3" href="#fn:3" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>3</sup></a>.</p>
-<p><img src="content/writing/why_i_started_and_stopped_building_a_mobile_app/Pasted-image-20261220182623.png" alt="Pasted image 20261220182623"></p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261220182623.png&width=2000&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261220182623.png&width=2000&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261220182623.png&width=2000&format=png&via=transform" alt="Pasted image 20261220182623" width="2000" height="1284"></picture></p>
 <p>Source: <a href="https://www.timfoxon.com/product/centaur-reversed-x-2">Tim Foxon</a></p>
 <p>With that project under my belt, I felt confident enough to spin up the backend infrastructure on my own virtual private server; to tackle that previously incomprehensible calamity of an API contract that is the <a href="https://spec.matrix.org/v1.20/">Matrix spec</a>. And finally, the rich ecosystem of server implementations and SDKs built up around <em>Matrix</em> made sense.</p>
 <p>As I was building the mobile app using Flutter, I could simply pick the <code>matrix-dart-sdk</code> from Famedly off the shelf. Understanding the mechanics of the API calls happening in the layer below meant I was happy to delegate responsibility, allowing the SDK to do all the heavy lifting for me—providing a clean, simple abstraction layer for my mobile app to speak <em>Matrix</em>.</p>
 <p>And—now grounded in a solid understanding of web-development and infrastructure—I could comprehend (and even enjoy!) the process of setting up my DNS records, of using helm commands to spin up the Matrix stack.</p>
 <p>Seeing the different pods that make up the backend of Matrix spin up via <a href="https://k9scli.io">k9s</a>' gorgeous TUI was a rich reward after hours of struggle towards understanding. Finally, it all <em>made sense</em>.</p>
-<p><img src="content/writing/why_i_started_and_stopped_building_a_mobile_app/Pasted-image-20261122100527.png" alt="Pasted image 20261122100527"></p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122100527.png&width=2830&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122100527.png&width=2830&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122100527.png&width=2830&format=png&via=transform" alt="Pasted image 20261122100527" width="2830" height="1252"></picture></p>
 <p>With the stack spun up, I pressed forward—still coding slowly, to understand—reaching the point where one account could send an event, and the other could receive it. A seemingly trivial sequence, undergirded by those months of hard work. A great success!</p>
 <video autoplay="" loop="" muted="" playsinline="" width="100%">
   <source src="./murmr_demo.mp4" type="video/mp4">
@@ -566,10 +582,10 @@ pre[class*="language-diff-"] {
 </ul>
 <p>As long as you're understanding the architecture, rigorously testing outcomes and considering the long-term health of the codebase, then this productivity boost <em>can</em> work<a id="fnref:6" href="#fn:6" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>6</sup></a>.</p>
 <p>But why stop there? Some want to push LLMs further, building so called 'dark software factories', where issue triage, development, verification, testing, infrastructure and deployment are all rolled into a single, autonomous, integrated SDLC.</p>
-<p><img src="content/writing/why_i_started_and_stopped_building_a_mobile_app/Pasted-image-20261124005329.png" alt="Pasted image 20261124005329"></p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261124005329.png&width=1376&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261124005329.png&width=1376&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261124005329.png&width=1376&format=png&via=transform" alt="Pasted image 20261124005329" width="1376" height="768"></picture></p>
 <p>But in rears this nebulous issue of maintainability—a metric that's <a href="https://ai.engineer/talks/Ib5GBkD555M-why-software-factories-fail">hard to RL-on</a>. Eventually, an issue creeps in that the agents &quot;<em>cannot</em> solve&quot;. What to do? In one example, wannabe developer-industrialist Dex Horthy had to &quot;dig into the codebase [he] stopped reading three months ago&quot;, and was left with no choice but to re-write his application from scratch. The China-smashing bull I let loose in April has returned...</p>
 <p>So, if we trace this story, we've gone from deeply enjoying the development experience—learning, growing, understanding—in control of the machine, to an alienated process, where you slop-boss a little to close to the sun and and crash out.</p>
-<p><img src="content/writing/why_i_started_and_stopped_building_a_mobile_app/girl-boss-lyric.jpeg" alt="CDN media"></p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fgirl-boss-lyric.jpeg&width=580&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fgirl-boss-lyric.jpeg&width=580&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fgirl-boss-lyric.jpeg&width=580&format=jpeg&via=transform" alt="CDN media" width="580" height="343"></picture></p>
 <p>Clearly, there's a sensible middle ground—a light software factory—where you appropriately constrain your machines, understand the code and care about long-term maintainability, receiving the promised productivity boost of LLMs without the code descending into slopghetti.</p>
 <h4 id="3-its-ok-to-mourn-the-lost-joy">3. It's OK to mourn the lost joy</h4>
 <p>But what's been lost? How has our process of creation changed, and how does that effect our relationship with the product we're building?</p>
@@ -620,7 +636,7 @@ pre[class*="language-diff-"] {
 			</p>
 		</footer>
 
-		<!-- This page `/writing/why_i_started_and_stopped_building_a_mobile_app/` was built on 2026-12-21T23:32:51.408Z -->
-		<script type="module" src="/dist/SasBGc8RsF.js"></script>
+		<!-- This page `/writing/why_i_started_and_stopped_building_a_mobile_app/` was built on 2026-12-21T23:33:59.667Z -->
+		<script type="module" src="/dist/pWUdqv-DQf.js"></script>
 	</body>
 </html>

@@ -83,6 +83,11 @@ html { overflow-y: scroll; }
 p { line-height: 1.5; text-align: justify; }
 p:last-child { margin-bottom: 0; }
 h2, h3, h4, li { text-align: left; line-height: 1.5; }
+
+/* Loose list items — written with a blank line between them, so markdown wraps
+   each one in a <p> — keep the gap between them. The `main :first-child` reset
+   above would otherwise collapse it away. Tight lists (no <p>) stay compact. */
+main li:not(.footnote-item) > p:first-child { margin-top: 1em; }
 main :first-child { margin-top: 0; }
 main, footer p { padding: 1rem; text-align: center; }
 
@@ -182,6 +187,18 @@ a[href]:hover, a[href]:active { color: var(--gray4); }
 .postlist-item-active .postlist-link { font-weight: bold; }
 .post-number { font-weight: bold; color: var(--gray4); min-width: 2ch; }
 
+/* Numbered writing list: a fixed-width number column keeps one- and two-digit
+   numbers on the same line as their title, and dates aligned underneath it. */
+#post-list .postlist-item {
+	display: grid;
+	grid-template-columns: 3ch 1fr;
+	column-gap: 0.5em;
+	align-items: baseline;
+}
+#post-list .post-number { grid-area: 1 / 1; text-align: right; }
+#post-list .postlist-link { grid-area: 1 / 2; padding-left: 0; }
+#post-list .postlist-date { grid-area: 2 / 2; margin-left: 0; }
+
 .post-tag {
 	display: inline-flex; align-items: center; justify-content: center;
 	text-transform: capitalize; font-style: italic;
@@ -278,7 +295,8 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 /* ---------------------------------------------------------------
    Footnotes (Obsidian `[^1]` syntax)
    Adapted from hermit-tech.com: superscript references, a
-   hanging-indent list, and notes that expand inline when tapped.
+   hanging-indent list at the end of the post, and the same notes
+   expanding inline beneath their paragraph when tapped.
    --------------------------------------------------------------- */
 
 .footnote-ref { text-decoration: none; }
@@ -294,16 +312,23 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 .footnotes {
 	counter-reset: footnote;
 	font-size: 0.875rem;
+	font-style: italic;
 	line-height: 1.5;
-	margin-top: 3rem;
+	margin-top: 2.5rem;
 	text-align: left;
 }
 .footnotes::before {
 	border-top: 1px solid var(--gray6);
 	content: "";
 	display: block;
-	margin-bottom: 1.5rem;
+	margin-bottom: 1.25rem;
 	width: 200px;
+}
+.footnotes-title {
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 700;
+	margin: 0 0 1rem;
 }
 .footnotes-list { list-style: none; margin: 0; padding: 0; }
 .footnote-item {
@@ -337,22 +362,13 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 }
 .sidenote.open { display: block; }
 .sidenote p { margin: 0; text-align: left; }
+.sidenote p + p { margin-top: 0.5rem; }
 .sidenote a[href^="#fnref"] { text-decoration: none; }
 .sidenote a[href^="#fnref"]:hover { color: var(--red); }
 
-/* JavaScript takes over the bottom list once the notes live inline */
-.js-footnotes .footnotes { display: none; }
-
-/* On a wide screen, show the notes in the margin like the reference site */
-@media (min-width: 1440px) {
-	.sidenote {
-		clear: right;
-		display: block;
-		float: right;
-		margin: 0 calc(-300px - 2.5rem) 0.5rem 0;
-		width: 300px;
-	}
-}
+/* Inline notes and the end-of-post list both show: tap a reference to read the
+   note in place, or read them all collected at the bottom. A note always renders
+   inside the reading column — never floated into the margin. */
 
 /* Home Image */
 .photo-frame { position: relative; display: inline-block; }
@@ -782,7 +798,7 @@ So overall, we can put these bounds together to see that the estimation error is
 			</p>
 		</footer>
 
-		<!-- This page `/writing/SLT_notes/` was built on 2026-12-21T23:32:51.408Z -->
-		<script type="module" src="/dist/SasBGc8RsF.js"></script>
+		<!-- This page `/writing/SLT_notes/` was built on 2026-12-21T23:33:59.667Z -->
+		<script type="module" src="/dist/pWUdqv-DQf.js"></script>
 	</body>
 </html>

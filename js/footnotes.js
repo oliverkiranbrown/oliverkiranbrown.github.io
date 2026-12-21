@@ -1,10 +1,10 @@
 // Footnotes — progressive enhancement.
 //
-// Markdown first renders as a classic list of footnotes at the bottom of the
-// page. Here we move each note inline, directly after the reference that
-// points at it, and let you tap the reference to show or hide the note.
-// Once this script runs the bottom list is hidden via `html.js-footnotes`
-// (see the footnote section in css/index.css).
+// Markdown renders the notes as a numbered list at the end of the post. This
+// script also moves each note into the text, as a block directly beneath the
+// paragraph that carries the reference, and lets you tap the reference to show
+// or hide it. The end-of-post list stays visible; `html.js-footnotes` marks
+// that the enhancement is active.
 (function () {
 	const refs = document.querySelectorAll("a.footnote-ref[href^='#fn:']");
 	if (!refs.length) return;
@@ -31,7 +31,21 @@
 		for (const backref of note.querySelectorAll("a.footnote-backref")) {
 			if (backref.getAttribute("href") !== "#" + ref.id) backref.remove();
 		}
-		ref.after(note);
+		// The note is a block. Dropping it inside the paragraph would split the
+		// sentence in two and mangle any multi-paragraph note, so place it after
+		// the block (paragraph, list item, …) that holds the reference: still
+		// right beneath the text, but a sibling rather than a block wedged in a <p>.
+		const host = ref.closest("p, li, blockquote, td, th, dd, h1, h2, h3, h4, h5, h6, figcaption");
+		if (host) {
+			// Keep several notes attached to one block in reference order.
+			let anchor = host;
+			while (anchor.nextElementSibling && anchor.nextElementSibling.classList.contains("sidenote")) {
+				anchor = anchor.nextElementSibling;
+			}
+			anchor.after(note);
+		} else {
+			ref.after(note);
+		}
 
 		ref.addEventListener("click", (event) => {
 			event.preventDefault();

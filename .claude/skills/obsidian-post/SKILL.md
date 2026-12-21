@@ -93,6 +93,18 @@ Remote images do work — the build fetches and optimises them — but that need
 
 Optional: if an image has a white background and the page background is not white, `./dewhite.sh content/writing/<slug>` recolours near-white pixels to the page colour. Set `TARGET_COLOR` in the script to the current `--background-color` first. The background is currently white, so this is usually unnecessary.
 
+### Video
+
+The image transform only rewrites `<img>`, so it neither optimises nor copies a `<video>` clip — an `<img>`-style relative `src` on a `<source>` would 404. The build instead passthrough-copies `content/**/*.mp4` verbatim (`eleventy.config.js`), keeping the folder structure, so a clip kept beside its post resolves at the post's own URL:
+
+```html
+<video autoplay loop muted playsinline width="100%">
+  <source src="./clip.mp4" type="video/mp4">
+</video>
+```
+
+Convert a screen recording — or a heavy `.gif` — to `.mp4`, e.g. `ffmpeg -i in.gif -pix_fmt yuv420p -movflags +faststart out.mp4`. A `.gif` written as an `![…](./x.gif)` *is* picked up by the transform (eleventy-img emits animated `webp` and `gif`), but it is a far larger, banded format for anything longer than a very short loop; prefer `.mp4` unless the clip is tiny.
+
 ## 3. Footnotes ⚙️
 
 Keep writing them exactly as Obsidian does — no conversion needed:
@@ -112,6 +124,8 @@ The `## Footnotes` heading is stripped automatically, so it can stay where it is
 
 - **One line per note.** This site sets `breaks: true`, so a source line that wraps becomes a hard `<br>` in the middle of the rendered sentence. The prep script joins wrapped note lines for you.
 - **A second paragraph** needs a blank line and a four-space indent, not just an indent.
+- **Multi-paragraph notes render as a block** directly beneath the paragraph that carries the reference; the renderer never splits a sentence to insert a note, so a long note simply sits under the whole paragraph.
+- **Every note also appears in a numbered list under a `Footnotes` heading at the end of the post**, always — so nothing is hidden behind a tap.
 
 Worth knowing when the numbers look wrong: the displayed number follows the order the references appear in the text, not the label written, so a `[^4]` referenced before `[^3]` shows as `3`. A note referenced twice keeps one number and gets a back-link per reference. Inline notes (`^[like this]`) are also supported.
 
@@ -143,6 +157,7 @@ npm start                                  # or serve it and click around
 Then check the built page rather than the source:
 
 - every image resolved, and its `<img>` has a `srcset` — that is the signal the image transform picked it up
+- any `<video>` clip reached the output too — the transform does not cover video, so confirm the `.mp4` sits beside the built `index.html` (and plays)
 - tapping a footnote reference expands the note in place, and nothing jumped to the bottom of the page
 - no leftover `[[`, `==`, `%%`, `^id` or `]](` anywhere in the output
 - no `<br>` in the middle of a sentence
