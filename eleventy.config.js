@@ -40,13 +40,18 @@ export default async function(eleventyConfig) {
 		.addPassthroughCopy("./content/feed/pretty-atom-feed.xsl")
 		.addPassthroughCopy("./content/notes");
 
+	// Video is not touched by the image transform (it only rewrites `<img>`), so
+	// copy the clips through unchanged. The folder structure is preserved, which
+	// is what lets a post reference its own clip with a relative `src`.
+	eleventyConfig.addPassthroughCopy("content/**/*.mp4");
+
 	// Run Eleventy when these files change:
 	// https://www.11ty.dev/docs/watch-serve/#add-your-own-watch-targets
 
 	// Watch CSS files
 	eleventyConfig.addWatchTarget("css/**/*.css");
-	// Watch images for the image pipeline.
-	eleventyConfig.addWatchTarget("content/**/*.{svg,webp,png,jpg,jpeg,gif}");
+	// Watch images for the image pipeline, and clips for their passthrough copy.
+	eleventyConfig.addWatchTarget("content/**/*.{svg,webp,png,jpg,jpeg,gif,mp4}");
 
 	// Per-page bundles, see https://github.com/11ty/eleventy-plugin-bundle
 	// Bundle <style> content and adds a {% css %} paired shortcode

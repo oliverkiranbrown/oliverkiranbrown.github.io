@@ -127,8 +127,21 @@ Parsing is handled by [`markdown-it-footnote`](https://github.com/markdown-it/ma
 - The `# Footnotes` heading is optional — it is stripped automatically, because the definitions are moved to the end of the rendered post. A document that merely mentions "footnotes" without containing any `[^x]:` definitions is left alone.
 - Numbering follows the order the references appear in the text, so a note referenced more than once keeps a single number while each reference gets its own back-link.
 - Write each note on a single line. The site sets `breaks: true`, so a source line that wraps becomes a hard line break in the output; a blank line followed by a four-space indent is what creates a second paragraph inside a note.
-- Tapping a reference expands the note inline, right where you are reading; on wide screens the notes sit in the margin. Without JavaScript you get a styled numbered list at the end of the post instead — the enhancement lives in `js/footnotes.js` and the styles in `css/index.css`.
+- Tapping a reference expands the note in the reading column, directly beneath the paragraph that carries it — a multi-paragraph note renders as its own block, so it is never wedged through the middle of a sentence, and never floated into the margin.
+- Every note is also collected in a numbered **Footnotes** list under a `Footnotes` heading at the end of the post, so they are always readable without tapping. The inline expansion lives in `js/footnotes.js`; the styles for both live in `css/index.css`.
 - Inline notes also work: `^[a note written directly in the text]`.
+
+### Video
+
+Clips are not optimised — `@11ty/eleventy-img` only rewrites `<img>` elements — so the build copies `.mp4` files under `content/` through unchanged via `eleventyConfig.addPassthroughCopy("content/**/*.mp4")`. Keep the clip beside its post and reference it with a relative path; the folder structure is preserved, so `./clip.mp4` resolves at the post's own URL:
+
+```html
+<video autoplay loop muted playsinline width="100%">
+  <source src="./clip.mp4" type="video/mp4">
+</video>
+```
+
+A `.gif` dropped into an `<img>` *is* processed (eleventy-img emits animated `webp` and `gif`), but a GIF is a large, banded format for anything but a very short loop — convert screen recordings to `.mp4` and prefer that.
 
 #### Content Security Policy
 

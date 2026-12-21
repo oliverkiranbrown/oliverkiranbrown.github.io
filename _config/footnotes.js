@@ -28,7 +28,7 @@ export function footnotes(md) {
 	};
 
 	md.renderer.rules.footnote_block_open = () =>
-		`<section class="footnotes" role="doc-endnotes">\n<ol class="footnotes-list">\n`;
+		`<section class="footnotes" role="doc-endnotes">\n<h2 class="footnotes-title">Footnotes</h2>\n<ol class="footnotes-list">\n`;
 	md.renderer.rules.footnote_open = (tokens, idx) =>
 		`<li id="fn:${footnoteNumber(tokens[idx])}" class="footnote-item" role="doc-endnote">`;
 	md.renderer.rules.footnote_anchor = (tokens, idx) =>

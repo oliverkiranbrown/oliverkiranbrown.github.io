@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Why I started (and stopped) building a mobile app</title>
+		<meta name="description" content="A year building a mobile app by hand, and what agentic development did to it.">
+		<link rel="icon" href="/img/favicon.png">
+		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="KINOBI">
+		<script src="node_modules/MathJax/es5/tex-chtml.js" id="MathJax-script" async=""></script>
+		
+		
+		
+		<style>/* This is an arbitrary CSS string added to the bundle */
+/* colors — just a grayscale, tweak these */
+:root {
+	--gray1: #fff;
+	--gray2: #eee;
+	--gray3: #ddd;
+	--gray4: #999;
+	--gray5: #555;
+	--gray6: #222;
+	--gray7: #000;
+
+	/* Hightlight! */
+	--red: #ff0000;
+
+	/* Parchment Background */
+	/* --background-color: #fdf6e3; */
+	--background-color: --gray1;
+
+	/* --background-color: var(--gray1); */
+	--text-color: var(--gray6);
+	--text-color-link: var(--gray7);
+	--text-color-link-active: var(--gray4);
+	--text-color-link-visited: var(--gray5);
+
+	--font-family-monospace: "Areal Mono", Consolas, Menlo, Monaco, monospace;
+	--font-family: "Areal", apple-system, "Helvetica Neue", Arial, sans-serif;
+	--font-family-title: "BionixFat", var(--font-family);
+}
+
+@font-face {
+	font-family: "Areal";
+	src: url("/fonts/ABCArealSuperfamilyVariable.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Areal Mono";
+	src: url("/fonts/ABCArealMonoVariable.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Title */
+@font-face {
+	font-family: "BionixFat";
+	src: url("/fonts/BionixFat-vnmEM.otf") format("opentype");
+	font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+@view-transition { navigation: auto; }
+
+html, body {
+	margin: 0 auto;
+	padding: 0;
+	font-family: var(--font-family-monospace);
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+html { overflow-y: scroll; }
+
+.wrapper { max-width: 40em; margin: 0 auto; padding: 1em; }
+.visually-hidden { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+
+p { line-height: 1.5; text-align: justify; }
+p:last-child { margin-bottom: 0; }
+h2, h3, h4, li { text-align: left; line-height: 1.5; }
+
+/* Loose list items — written with a blank line between them, so markdown wraps
+   each one in a <p> — keep the gap between them. The `main :first-child` reset
+   above would otherwise collapse it away. Tight lists (no <p>) stay compact. */
+main li:not(.footnote-item) > p:first-child { margin-top: 1em; }
+main :first-child { margin-top: 0; }
+main, footer p { padding: 1rem; text-align: center; }
+
+/* Red hover */
+h2 a[href^="#"], h3 a[href^="#"] {
+	color: var(--gray3);
+	text-decoration: none;
+}
+h2 a[href^="#"]:hover, h3 a[href^="#"]:hover {
+	color: var(--red);
+}
+
+::selection {
+	background: var(--red);
+	color: var(--gray1);
+}
+
+img { max-width: 100%; }
+img[width][height] { height: auto; }
+img[src$=".svg"] { width: 100%; height: auto; max-width: none; }
+video, iframe { width: 100%; height: auto; }
+iframe { aspect-ratio: 16/9; }
+
+blockquote {
+	border-left: 3px solid var(--red);
+	margin: 1em 0;
+	padding-left: 1em;
+	background: transparent;
+}
+
+a[href] { color: var(--text-color-link); }
+a[href]:visited { color: var(--text-color-link-visited); }
+a[href]:hover, a[href]:active { color: var(--gray4); }
+
+/* header, kept plain, no bg color trick needed since it's already white-on-white-ish */
+.top-bar {
+	color: var(--gray7) !important;
+	border-bottom: 2px solid var(--gray6);
+	box-shadow: 0 1px 0 var(--red);
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	align-items: center;
+	font-size: 1.2rem;
+	padding: 1.25em;
+	width: 100%;
+}
+.home-link {
+	font-family: var(--font-family-title);
+	font-weight: 100;
+	font-style: italic;
+	font-size: 4rem;
+	line-height: 1.1;
+	margin-right: 0.3em;
+	text-shadow: 0.03em 0.03em 0 var(--red);
+}
+.home-link:link:not(:hover) { text-decoration: none; color: var(--gray7); }
+
+.top-bar a { color: var(--gray7); }
+.top-bar a:visited { color: var(--gray7); }
+.top-bar a:hover, .top-bar a:active { color: var(--red); }
+/* Home link — leave color untouched on hover, just add a red underline */
+.top-bar .home-link:hover,
+.top-bar .home-link:active {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--red);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+
+.nav { display: flex; gap: 1em 1em; padding-left: 1em; margin: 0; list-style: none; font-weight: 250; align-items: center; }
+.nav-item { display: inline-block; }
+.nav-item a[href]:not(:hover) { text-decoration: none; }
+.nav a[href][aria-current="page"] { text-decoration: underline; }
+
+.social-icons { display: flex; gap: 0.75em; margin-left: auto; align-items: center; }
+.social-icons svg { width: 19px; height: 19px; fill: var(--gray7); }
+.social-icons a:hover svg { fill: var(--gray4); }
+
+.links-nextprev {
+	display: flex; justify-content: space-between; gap: .5em 1em;
+	list-style: ""; border-top: 1px dashed var(--gray3); padding: 1em 0;
+}
+.links-nextprev-next { text-align: right; }
+
+.postlist { list-style: none; padding: 0 0 0 1.5rem; }
+.postlist-item { display: flex; flex-wrap: wrap; align-items: baseline; margin-bottom: 1em; }
+.postlist-date, .postlist-item:before { font-size: 0.8125em; color: var(--gray5); }
+.postlist-date { word-spacing: -0.5px; margin-left: 1.7rem; }
+.postlist-link {
+	font-size: 1.1875em; font-weight: 700;
+	flex-basis: calc(100% - 1.5rem);
+	padding: 0 .5em 0 .25em;
+	text-align: left;
+}
+.postlist-item-active .postlist-link { font-weight: bold; }
+.post-number { font-weight: bold; color: var(--gray4); min-width: 2ch; }
+
+.post-tag {
+	display: inline-flex; align-items: center; justify-content: center;
+	text-transform: capitalize; font-style: italic;
+	background: var(--gray2); color: var(--gray6);
+	padding: 0.2em 0.5em; border-radius: 4px; text-decoration: none;
+}
+.post-tag:hover { background: var(--gray3); }
+
+.post-metadata, .post-tags { list-style: none; padding: 0; margin: 0 0 0.5em; display: flex; gap: 0.5em; flex-wrap: wrap; }
+/* Date flush left, reading estimate flush right */
+.post-metadata { justify-content: space-between; }
+.post-metadata time { margin-right: 0; }
+
+.tag-filter-label { font-weight: bold; margin-right: 0.5em; }
+.tag-filter-dropdown { margin-bottom: 1em; padding: 0.4em; font-size: 1rem; }
+#tag-filter-container { margin-bottom: 1em; display: flex; flex-wrap: wrap; gap: 0.75em; }
+.tag-checkbox { display: flex; align-items: center; font-size: 0.95rem; cursor: pointer; position: relative; }
+.tag-checkbox input[type="checkbox"] { display: none; }
+.custom-checkmark {
+	width: 1em; height: 1em; margin-right: 0.5em; border-radius: 4px;
+	border: 2px solid var(--gray4); background-color: var(--gray1);
+}
+.tag-checkbox input[type="checkbox"]:checked + .custom-checkmark {
+	background-color: var(--gray6); border-color: var(--gray6);
+}
+.tag-checkbox input[type="checkbox"]:checked + .custom-checkmark::after {
+	content: ""; position: absolute; top: 50%; left: 50%;
+	width: 3px; height: 7px;
+	border: solid var(--gray1); border-width: 0 2px 2px 0;
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+
+table { width: 100%; border-collapse: collapse; margin: 1.5em 0; }
+th, td { padding: 0.75em 1em; border-bottom: 1px solid var(--gray3); text-align: left; }
+thead { background-color: var(--gray2); font-weight: bold; }
+tr:hover { background-color: var(--gray2); }
+
+pre, code { font-family: var(--font-family-monospace); font-size: 0.9em; line-height: 1.5; }
+pre {
+	background: var(--gray2);
+	color: var(--gray6);
+	padding: 1rem;
+	border-radius: 6px;
+	margin: 1em 0;
+	overflow-x: auto;
+	text-align: left;
+	border: 1px solid var(--gray3); /* a bit of a crutch but it looks better than a floating gray box */
+}
+:not(pre) > code {
+	background: var(--gray2);
+	color: var(--gray7);
+	padding: 0.2em 0.4em;
+	border-radius: 6px;
+	font-size: 0.85em;
+	word-break: break-word;
+}
+pre code { background: none; padding: 0; border: none; color: inherit; }
+
+/* token colors — no hue, just contrast + weight/italic doing the work */
+.token.comment    { color: #6a737d; font-style: italic; }
+.token.keyword    { color: #d73a49; }
+.token.string     { color: #032f62; }
+.token.function   { color: #6f42c1; }
+.token.number     { color: #005cc5; }
+.token.operator,
+.token.punctuation { color: var(--gray6); }
+.token.variable   { color: #e36209; }
+.token.class-name { color: #22863a; }
+.token.imports    { color: #b31d28; }
+
+mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+
+.markdown-alert {
+	margin: 1em 0; padding: 0.75em 1em;
+	border-left: 3px solid var(--red);
+	border-radius: 6px;
+	background: var(--gray2);
+}
+.markdown-alert-title {
+	display: flex; align-items: center; gap: 0.4em;
+	font-weight: 700; font-size: 0.9em;
+	text-transform: uppercase; letter-spacing: 0.02em;
+	margin: 0 0 0.4em; color: var(--gray6);
+}
+.markdown-alert-title svg { fill: var(--gray6); width: 1em; height: 1em; }
+.markdown-alert > :last-child { margin-bottom: 0; }
+
+/* only real distinguishing feature left between alert types is border style, keeping it simple */
+.markdown-alert-tip       { border-left-color: var(--gray5); }
+.markdown-alert-important { border-left-style: double; border-left-width: 5px; }
+.markdown-alert-warning   { border-left-style: dashed; }
+.markdown-alert-caution   { border-left-width: 5px; border-left-color: var(--gray7); }
+
+/* ---------------------------------------------------------------
+   Footnotes (Obsidian `[^1]` syntax)
+   Adapted from hermit-tech.com: superscript references, a
+   hanging-indent list at the end of the post, and the same notes
+   expanding inline beneath their paragraph when tapped.
+   --------------------------------------------------------------- */
+
+.footnote-ref { text-decoration: none; }
+.footnote-ref sup {
+	font-size: 0.75em;
+	line-height: 0;
+	position: relative;
+	top: -0.5em;
+	vertical-align: initial;
+}
+.footnote-ref:hover sup { color: var(--red); }
+
+.footnotes {
+	counter-reset: footnote;
+	font-size: 0.875rem;
+	font-style: italic;
+	line-height: 1.5;
+	margin-top: 2.5rem;
+	text-align: left;
+}
+.footnotes::before {
+	border-top: 1px solid var(--gray6);
+	content: "";
+	display: block;
+	margin-bottom: 1.25rem;
+	width: 200px;
+}
+.footnotes-title {
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 700;
+	margin: 0 0 1rem;
+}
+.footnotes-list { list-style: none; margin: 0; padding: 0; }
+.footnote-item {
+	counter-increment: footnote;
+	margin-bottom: 0.75rem;
+	padding-left: 1.75rem;
+	text-indent: -1.75rem;
+}
+.footnote-item::before {
+	content: counter(footnote) ".";
+	display: inline-block;
+	margin-right: 0.4rem;
+	text-align: right;
+	text-indent: 0;
+	width: 1.35rem;
+}
+/* markdown-it wraps each note in a <p>; keep it on the same line as the number */
+.footnote-item > p { display: inline; margin: 0; text-align: left; }
+.footnote-item > p + p { display: block; margin-top: 0.5rem; text-indent: 0; }
+
+.footnotes a[href^="#fnref"] { margin-left: 0.35rem; text-decoration: none; }
+
+/* Inline notes ---------------------------------------------------- */
+.sidenote {
+	display: none;
+	font-size: 0.875rem;
+	font-style: italic;
+	line-height: 1.5;
+	margin: 0.25rem 0 0.5rem 1.25rem;
+	text-align: left;
+}
+.sidenote.open { display: block; }
+.sidenote p { margin: 0; text-align: left; }
+.sidenote p + p { margin-top: 0.5rem; }
+.sidenote a[href^="#fnref"] { text-decoration: none; }
+.sidenote a[href^="#fnref"]:hover { color: var(--red); }
+
+/* Inline notes and the end-of-post list both show: tap a reference to read the
+   note in place, or read them all collected at the bottom. A note always renders
+   inside the reading column — never floated into the margin. */
+
+/* Home Image */
+.photo-frame { position: relative; display: inline-block; }
+.photo-frame img { display: block; filter: grayscale(1) contrast(1.1); }
+.photo-frame::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--red);
+	mix-blend-mode: multiply;
+	opacity: 0.17;
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+	--eleventy-code-padding: 1.25em;
+	padding-left: var(--eleventy-code-padding);
+	padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+	background-color: hsl(0, 51%, 37%);
+	color: inherit;
+}
+.token.inserted {
+	background-color: hsl(126, 31%, 39%);
+	color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+	-webkit-user-select: none;
+	user-select: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+	width: var(--eleventy-code-padding);
+	background-color: rgba(0,0,0,.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+	display: block;
+	margin-left: calc(-1 * var(--eleventy-code-padding));
+	margin-right: calc(-1 * var(--eleventy-code-padding));
+	text-decoration: none; /* override del, ins, mark defaults */
+	color: inherit; /* override del, ins, mark defaults */
+}</style>
+		
+		
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+		<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=DM+Serif+Text&display=swap" rel="stylesheet">
+		
+		<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async=""></script>
+	</head>
+	<body>
+		<header class="top-bar">
+			<a href="/" class="home-link">KINOBI</a>
+			<nav>
+				<ul class="nav">
+					<li class="nav-item"><a href="/">About</a></li>
+					<li class="nav-item"><a href="/writing/">Writing</a></li>
+					<li class="nav-item"><a href="/music/">Music</a></li>
+				</ul>
+				<h2 class="visually-hidden" id="top-level-navigation-menu">Top level navigation menu</h2>
+			</nav>
+
+			<div class="social-icons">
+				<a href="mailto:oliverkiranbrown@gmail.com" aria-label="Email" style="margin: 0 0.25em;">
+					<svg fill="#000000" width="24" height="24" version="1.1" id="XMLID_243_" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" xml:space="preserve">
+						<g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+						<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+						<g id="SVGRepo_iconCarrier"> <g id="mail"> <g> <path d="M24,21H0V3h24V21z M2,19h20V8.1l-10,8.2L2,8.1V19z M2,5.5l10,8.2l10-8.2V5H2V5.5z"></path> </g> </g> </g>
+					</svg>
+				</a>
+				<a href="https://github.com/oliverkiranbrown" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="margin: 0 0.25em;">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+						<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2.1c-3.2.7-3.8-1.4-3.8-1.4-.6-1.4-1.4-1.7-1.4-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 3 1.3 3.7.9.1-.8.4-1.3.7-1.6-2.5-.3-5.1-1.2-5.1-5.3 0-1.2.4-2.2 1.1-2.9-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1.8-.2 1.6-.3 2.4-.3s1.6.1 2.4.3c2-.1 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.9 0 4.1-2.6 5-5.1 5.3.4.3.7.9.7 1.8v2.7c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.65 18.35.5 12 .5z"></path>
+					</svg>
+				</a>
+				<a href="https://linkedin.com/in/oliverkiranbrown" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="margin: 0 0.25em;">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+						<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"></path>
+					</svg>
+				</a>
+			</div>
+			
+		</header>
+		<div class="wrapper">
+			<main id="skip">
+				<heading-anchors>
+					
+
+
+<h1 id="why-i-started-and-stopped-building-a-mobile-app">Why I started (and stopped) building a mobile app</h1>
+
+<ul class="post-metadata">
+	<li><time datetime="2026-12-21">21 December 2026</time></li>
+	<li>18 min read</li>
+</ul>
+<ul class="post-tags">
+		<li><a href="/tags/writing/" class="post-tag">Writing</a></li>
+		<li><a href="/tags/coding/" class="post-tag">Coding</a></li>
+		<li><a href="/tags/ml/" class="post-tag">ML</a></li>
+</ul>
+
+<h2 id="introduction">Introduction</h2>
+<p>I've been building a mobile app as a little side-project for the last year—furiously coding into the wee hours because I believed in the <em>why</em> of what I was bringing into the world. But unfortunately, in June, progress slowed. How come?</p>
+<p>Partly, because I wanted to go outside...only proper gremlins are spending their summers glued to a screen! More pertinently, in April, I was finally beguiled by the Claude Code hype-train. I started firing off feature-implementations from my phone—speaking code into existence. And I caught the bug, enthralled.</p>
+<p>But agentic development was a new skill. I was naive. I started to let this rot slip into a codebase that I'd nurtured from birth. By May, I'd divorced myself from my own creation. My reduced cognitive input directly lowered my capacity to care—about the very product that I believed in.</p>
+<p>So, how did this happen? And what have I learnt from the process?</p>
+<h2 id="the-why">The Why</h2>
+<p>It's obvious that Web 2.0 has been a disaster. The <a href="https://www.anxiousgeneration.com/research/HaidtRausch_WHR_2026_Jan14.pdf">kids are depressed and anxious</a>. Your Mum is <a href="https://pubmed.ncbi.nlm.nih.gov/33550200/#:~:text=Subgroup%20analysis%20and,differ%20by%20classification&amp;text=The%20meta-analysis%20involved,seven%20world%20regions.">addicted to Facebook reels</a>. You <a href="https://journals.sagepub.com/doi/10.1177/00332941261450856">lose an evening to rot</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13732205/#:~:text=The%20overall%20time,boys%20back%20in%E2%80%A6">forget to go outside</a>. Big Tech has <a href="https://www.un.org/sites/un2.un.org/files/attention_economy_feb.pdf">colonised our attention for profit</a>. Clearly something about our digital lives needs to change.</p>
+<p>So, when a non-technical friend proposed an app focused on getting you <em>off</em> your phone, into the real world, socialising with your friends, I jumped at the chance to use (and develop) my technical skills for good. To help re-build the internet as it was meant to be: fostering human connection rather than smothering it.</p>
+<p>We settled on the name <em>murmr</em>. Think a murmuration of starlings. The idea is simple: an events app for mates. Send a link for any occasion—walks, dinners, footie in the park. An idea to an invite without the faff of a thousand group-chats or countless individual DMs across fractured messaging apps.</p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fmurmuration-1.jpg&width=1800&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fmurmuration-1.jpg&width=1800&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fmurmuration-1.jpg&width=1800&format=jpeg&via=transform" alt="murmuration 1" width="1800" height="1200"></picture></p>
+<p><code>Credit: https://sorensolkaer.shop/</code></p>
+<p>After a beautiful period of vision-alignment, the overarching goals were set. I then delved into research. What would a values-aligned tech-stack look like?</p>
+<h2 id="the-stack">The Stack</h2>
+<p>I quickly stumbled into <em>Matrix</em>. It stems from a radical, powerful and increasingly essential idea: what if you had full control over your own communication?</p>
+<p>Because currently, our critical communications systems depend on a handful of monopolistic providers. I'll spell out the perils of this reliance with three examples:</p>
+<ol>
+<li>
+<p>Firstly, dependence is an <strong>economic</strong> threat. Just last month, Microsoft 365 went down for a full 24 hours, leaving millions unable to access critical services for their work. The cost of so many companies being locked into the Microsoft ecosystem? An <a href="https://www.infoworld.com/article/4249394/microsofts-outage-should-terrify-every-enterprise.html">estimated 7 billion</a>.</p>
+</li>
+<li>
+<p>Secondly, dependence is a <strong>political</strong> threat. In June 2025, when Trump was peeved at judges from the ICJ, he summarily ordered their communication provider, Microsoft, to suspend service access. The judges crucial data lives on Microsoft's servers in the US. And the US Cloud Act compels US Big Tech to hand over control at a whim. So these judges were locked out of the means of their own communication, unable to do their work. Caused by an unaccountable <em>political choice</em> rather than an IT failure.</p>
+</li>
+<li>
+<p>Finally, dependence is a <strong>social</strong> threat. Billions use Facebook to access niche communities online, to connect with far-away family, as a lens to view the world. But <a href="https://gnet-research.org/2025/12/12/the-feed-that-shapes-us-extremism-and-adolescence-in-the-age-of-algorithms/">numerous</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38051772/#:~:text=We%20do%20not,ideological%20extremity%20of&amp;text=Although%20the%20proportion,of%20very-right%20users.">studies</a> have shown <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1523649/full">just how warped</a> this feed can become. However, as much as you might <em>want</em> to leave, as long as your friends and family connect using these tools, you can't escape. Just like the companies locked into Microsoft Office's productivity suite, so too are individuals—clamped to these closed social media ecosystems.</p>
+</li>
+</ol>
+<p>So how is this dependence created?</p>
+<h2 id="the-walls">The Walls</h2>
+<p>Tech companies have spent the last 20 years carefully constructing a walled garden around their users. You've been tempted in with treats, unaware that the drawbridge has been pulled up behind you.</p>
+<p>Consider the modern chat applications. It's a maze. Some communities use Slack, others use Whatsapp; some friends message on Instagram, others on Facebook or Snapchat. The same concept—communication—split up into incompatible empires.</p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122093147.png&width=740&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122093147.png&width=740&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122093147.png&width=740&format=png&via=transform" alt="Pasted image 20261122093147" width="740" height="536"></picture></p>
+<p>So, when Microsoft's servers go down, stopping you from working; when a political storm disables your teams access; or when you want to leave social media but you simply can't because your friends stubbornly remain, you're at peril in these different scenarios because you've been lured into these walled gardens with no means of escape.</p>
+<h2 id="breaking-out">Breaking out</h2>
+<p>In the walled garden, the relationship between a <em>service</em> and the <em>provider</em> of that service has been linked inextricably. To break out, you need to break <em>open</em> that iron-clad bond. Concretely, when you want to access a particular service (say chat), there should be a plethora of providers. And all these providers must be able to speak to each other; they must be able to <em>interoperate</em>.</p>
+<p>Take the golden example of email. There's a single, defined, universal standard—Simple Mail Transfer Protocol (SMTP). This means that if <code>alice@gmail.com</code> wants to contact <code>bob@bob.com</code> then Alice can open up the Gmail app and email Bob (who uses his own mail service) without a hitch. While Alice and Bob use different service <em>providers</em>, they can still enjoy the same <em>service</em> because the world has agreed on certain (boring!) rules that allow these systems to speak to each other.</p>
+<p><em>Matrix</em> is trying to do for modern communications, what SMTP did for email: providing a standard for interoperable communications that can build bridges between the different walled gardens of our digital lives.</p>
+<p>The EU has already enabled this with chat. <a href="https://digital-markets-act.ec.europa.eu/businesses-portal/messaging-interoperability_en">Article Seven of the Digital Markets Act</a> forced platforms to interoperate messaging. By prying to door open, Matrix could then build these <em>bridges</em> between different popular social networking sites, meaning different chat applications can all speak to each other, just like email. Just checkout <em>Beeper</em> to see this working in practice!</p>
+<p>But why stop at chat? Imagine Instagram, but with an algorithm that you can <em>choose</em>. Instead of being locked into their pig-trough of rage-bait and slop that optimises for attention, you could pick an <a href="https://en.panoptykon.org/sites/default/files/2025-07/towards-algorithmic-pluralism-in-the-eu-policy_pvbt-discussion-paper_04072025.pdf">alternative algorithm</a>. Perhaps, a feed of just the people you follow, sorted in reverse chronological order, with dials to select your interests, rather than those interests being inferred via surveillance<a id="fnref:1" href="#fn:1" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>1</sup></a>.</p>
+<h2 id="opening-up">Opening Up</h2>
+<p>Applied to <em>murmr</em>, adopting the Matrix open standard enabled simplification. Using the bridges inside the <em>Matrix</em> ecosystem, we can let a user connect their Instagram or WhatsApp accounts, and then send out links to events wherever their friends live, rather than needing to find them again on a new application. This frictionless user experience moves towards the a web that <a href="https://www.hostingadvice.com/studies/users-seek-algorithm-control-social/#:~:text=HostingAdvice%20commissioned%20a,drive%20their%20own%E2%80%A6">many want to see</a>: where we can choose technology that serves us, rather than the profit margins of a few powerful companies who lock us in.</p>
+<p>With the tech-stack aligned with our deeper mission, I was excited to dive into the code and actually build the future I wanted to see.</p>
+<h2 id="the-build">The Build</h2>
+<h4 id="pre-requisites">Pre-requisites</h4>
+<p>Stemming from that fundamental principle of <em>openness</em>, Matrix has open-sourced the code required to spin up their full communication stack: the <a href="https://github.com/element-hq/ess-helm?tab=readme-ov-file">Element Server Suite</a>. But skimming the repo's setup instructions gave me that familiar, <em>deliciously</em> terrifying feeling of intellectual collapse. I had <em>no idea</em> what was going on. Helm charts? Kubernetes? DNS records? TCP? I was a maths noob with no experience spinning up infrastructure and exposing it to the public web...</p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122094301.png&width=1352&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122094301.png&width=1352&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122094301.png&width=1352&format=png&via=transform" alt="Pasted image 20261122094301" width="1352" height="1168"></picture></p>
+<p>But I'd been here before. I distinctly remember looking at that those A-Level formulae sheets and asking <em>'what the hell do any of these symbols mean?!?!'</em> But, if fired-up with curiosity, if you put in the hours of diligent, hard work, you get there. The mist clears.</p>
+<p>Again, studying maths at Uni, bamboozled in a lecture, asking, <em>'what the HELL is going on here?!?!'</em> But you put in the work, the mist clears and you discover a beauty that was previously hidden to you.</p>
+<p>You learn that complex technical structures are broken down into layers of abstraction. You start by proving simple building blocks and slowly piece them together. So, to understand a new topic, you simply peer one layer down, and explore.</p>
+<p>This made things clear. If Kubernetes, DNS Records and comprehending the Matrix spec was the goal, then I had to get hands-on at the layer below. A website exposed to the public web via <code>ngnix</code>. User-triggered API calls to database that I've spun up on my own virtual machine. And containerising the full-stack application with Docker. If I could understand these foundational concepts, then I could then look back up at Kubernetes with confidence.</p>
+<p>A website for one of my bands made a perfect test-case. After a couple of months work <a href="/writing/deploying_nextjs_site_to_vps/">how the band site got built</a>, www.balloontomb.band was born.</p>
+<h2 id="the-process">The Process</h2>
+<p>This was an embodied, engaging process, because I learnt <em>so much</em> as I built<a id="fnref:2" href="#fn:2" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>2</sup></a>. Yes, I leaned on <em>ChatGPT</em> heavily, but used it as a mentor and guide: rapidly teaching me the fundamentals, while always reading the underlying documentation to genuinely <em>understand</em>.</p>
+<p>I felt alive. I enjoyed the process. The friction of copy-pasting code snippets encouraged me to slow down. I even typed sections out <em>by hand</em>, character by character, to <a href="https://ankursethi.com/blog/prevent-cognitive-debt-by-manually-retyping-llm-generated-code/">properly think through the logic</a>. I was LLM-enabled, but still felt in-control. A true-centaur: using my fleshy hands to whip this powerful machine into line for <em>my</em> benefit<a id="fnref:3" href="#fn:3" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>3</sup></a>.</p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261220182623.png&width=2000&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261220182623.png&width=2000&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261220182623.png&width=2000&format=png&via=transform" alt="Pasted image 20261220182623" width="2000" height="1284"></picture></p>
+<p>Source: <a href="https://www.timfoxon.com/product/centaur-reversed-x-2">Tim Foxon</a></p>
+<p>With that project under my belt, I felt confident enough to spin up the backend infrastructure on my own virtual private server; to tackle that previously incomprehensible calamity of an API contract that is the <a href="https://spec.matrix.org/v1.20/">Matrix spec</a>. And finally, the rich ecosystem of server implementations and SDKs built up around <em>Matrix</em> made sense.</p>
+<p>As I was building the mobile app using Flutter, I could simply pick the <code>matrix-dart-sdk</code> from Famedly off the shelf. Understanding the mechanics of the API calls happening in the layer below meant I was happy to delegate responsibility, allowing the SDK to do all the heavy lifting for me—providing a clean, simple abstraction layer for my mobile app to speak <em>Matrix</em>.</p>
+<p>And—now grounded in a solid understanding of web-development and infrastructure—I could comprehend (and even enjoy!) the process of setting up my DNS records, of using helm commands to spin up the Matrix stack.</p>
+<p>Seeing the different pods that make up the backend of Matrix spin up via <a href="https://k9scli.io">k9s</a>' gorgeous TUI was a rich reward after hours of struggle towards understanding. Finally, it all <em>made sense</em>.</p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122100527.png&width=2830&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122100527.png&width=2830&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261122100527.png&width=2830&format=png&via=transform" alt="Pasted image 20261122100527" width="2830" height="1252"></picture></p>
+<p>With the stack spun up, I pressed forward—still coding slowly, to understand—reaching the point where one account could send an event, and the other could receive it. A seemingly trivial sequence, undergirded by those months of hard work. A great success!</p>
+<video autoplay="" loop="" muted="" playsinline="" width="100%">
+  <source src="./murmr_demo.mp4" type="video/mp4">
+</video>
+<h2 id="leaning-into-the-slop">Leaning into the slop</h2>
+<p>At this point, the 'hard stuff'—defining the tech stack, setting up the infrastructure, getting the first buttons working—was done. I'd worked slowly, by hand, understanding everything and was now moving into a period of 'just' feature implementation: adding maps, enabling settings configuration, making UI tweaks... that long backlog that needed to be churned through. Straight software engineering.</p>
+<p>And at that time (April 2026), ravings about Claude Code had reached a fever pitch<a id="fnref:4" href="#fn:4" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>4</sup></a>. I had to try it out. And while at work, I had started adopting GitHub Copilot more cautiously, this project offered an opportunity to <em>really go ham</em> integrating LLMs into the development experience, pushing the tools to their limits.</p>
+<p>So I did. And honestly? Superficially, the experience was incredible. Being able to speak into your phone, define a coding task, let Claude spin up a VM with the right permissions, clone the codebase, branch off main, plan and implement the request and then come back with the completed feature pushed, so you can review the PR in the GitHub app, all fired-off from my mobile? It's a delightful UX. And for a recovering <a href="https://productivitybro.com">productivity-bro</a> , that busy-body feeling—firing off agents whilst you're on the loo—it's alluring. You're enticed to deliver <em>more</em> features with <em>less</em> time. It's the golden promise of AI, delivered, right?</p>
+<p>So I kept pushing and pushing. What can it not do? Adding more and more, trying to lean into the future with these tools, accepting the offloading of cognitive work. And in this frantic rush, the more I built, the less I cared about implementation details. <em>Just make it, as long as it works...</em> My reviews became lazy, not bothering to dive into the detail.</p>
+<h2 id="my-decline-in-care">My decline in care</h2>
+<p>Now my feature-list was quashed, I finally decided to settle down and properly end-to-end test the app. But quickly, I realised something terrible.</p>
+<p>Flicking through the app—now on a physical device, rather than an iPhone emulator—I noticed this despicable jankiness in the search bar; an ugly unusability. As if some smelly rot had crept into a house that I'd worked so hard to lay the foundations for.</p>
+<p>How did this happen?</p>
+<p>For that search feature—in that spur-of-the-moment token-haze, as I furiously added an inhuman number of features to an app, in a coding language I'd barely reached maturity in—I'd fired off some, moderately detailed prompt. As code generation was now cheap, I cared less about the change (I'd put fewer hours into it after all; it could always be modified later) so, pathetically, didn't bother to throughly test the resulting UX. I'd have rather got another hit from the prompt casino, another PR to say 'I reviewed' before cavalierly merging into <code>main</code>. Terrible!</p>
+<h2 id="repairing-spaghetti">Repairing spaghetti</h2>
+<p>But then to go back in and fix it? Before, the codebase was this little baby—I cared about every detail, the feel of every page, the cleanliness of my abstractions. But now, there was this new element. This lack of care, which I'd force-fed my own child, all in the name of 'productivity'.</p>
+<p>In this search to increase my 'productivity', I'd divorced myself from my own work. And—perhaps necessarily—my intrinsic motivation to deliver this side-project just <em>collapsed</em>. While shitting out 30 features in a month might have felt efficient at the time, it introduced a carelessness into the codebase which would take serious work to clean out. This, combined with some other factors<a id="fnref:5" href="#fn:5" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>5</sup></a>, ground progress to a halt.</p>
+<h2 id="my-lessons">My Lessons</h2>
+<p>I'm a materialist. So, while job satisfaction is important, the moanings and moral aggrandisement of a disgruntled developer are ultimately subordinate to the tangible value a product delivers. So, if an LLM, post-trained on verifiable rewards inside a coding harness can help to deliver that value faster, then perhaps there's cause for celebration.</p>
+<p>But, if wielded without thought, these slop-cannons can rot a codebase from the inside. If you keep on pasting sticking-plasters over wounds with one hand, whilst gashing new wounds open with the other, then these patches <em>just</em> accumulate. Too many and your application could self-implode from heat-exhaustion! So, the question becomes <em>how</em> should we use these tools?</p>
+<p>To conclude, I'll try and write down some principles that I've gathered from this process.</p>
+<h4 id="1-avoid-delegating-below-your-cognitive-capacity">1. Avoid delegating below your cognitive capacity</h4>
+<p>Unless you're whipping up a throwaway demo, you need to be able to discern the quality from the slop. If an LLM throws a new concept at you, you cannot just blindly accept. <em>Go read the docs!</em> You need to understand the trade-offs between different engineering decisions.</p>
+<p>This is particularly difficult for those at the start of their careers. Junior devs are no Boris Cherny, <a href="https://youtu.be/We7BZVKbCVw?si=DbSe-tywjOdRpU5e&amp;t=982">conspicuously flaunting the 400 PRs</a> they've smashed out in an Uber on their way to the office. We've not been top-devs in top-firms, sans-LLM-assistance, refining our expert judgement for years. You need to develop that sense of judgement to be able to properly guide these systems. Building up the layers, piece by piece.</p>
+<p>Because, if you appropriately ground and constrain your agents, I think it's possible to have a <em>great</em> time using these tools. Instead of drowning in PR-reviews, acting as an accountability sink for the automata, you can experience a polite, measured uptick in productivity, without losing your mind.</p>
+<h4 id="2-bubble-wrap-your-agents">2. Bubble-wrap your agents</h4>
+<p>Looking back at my naive use of Claude Code, I let a bull run through a china shop. I got addicted to the slop-machine, smashing out more features than I could properly review—a child, prioritising quick dopamine hits over the long-term health of my project.</p>
+<p>To avoid this fate, constraints must be added. For example,</p>
+<ul>
+<li>Proper architectural planning before implementation—<a href="https://raw.githubusercontent.com/satya-janghu/agent-skills/main/skills/grill-me/SKILL.md">get grilled</a>!</li>
+<li><a href="https://dart-falcon.jacobdevelops.com/linter/rules/max-lines-for-file">Aggressive linting</a> to stop file-size exploding</li>
+<li><a href="https://www.em-tools.io/engineering-metrics/pull-request-size">PR length limits</a> to reduce review burden</li>
+<li>Gate code using <a href="https://earendil.com/posts/measuring-code-sloppiness/">sloppiness metrics</a> to avoid redundancy</li>
+<li>Thoroughly test (perhaps via CI)</li>
+</ul>
+<p>As long as you're understanding the architecture, rigorously testing outcomes and considering the long-term health of the codebase, then this productivity boost <em>can</em> work<a id="fnref:6" href="#fn:6" class="footnote-ref" role="doc-noteref" aria-expanded="false"><sup>6</sup></a>.</p>
+<p>But why stop there? Some want to push LLMs further, building so called 'dark software factories', where issue triage, development, verification, testing, infrastructure and deployment are all rolled into a single, autonomous, integrated SDLC.</p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261124005329.png&width=1376&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261124005329.png&width=1376&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2FPasted-image-20261124005329.png&width=1376&format=png&via=transform" alt="Pasted image 20261124005329" width="1376" height="768"></picture></p>
+<p>But in rears this nebulous issue of maintainability—a metric that's <a href="https://ai.engineer/talks/Ib5GBkD555M-why-software-factories-fail">hard to RL-on</a>. Eventually, an issue creeps in that the agents &quot;<em>cannot</em> solve&quot;. What to do? In one example, wannabe developer-industrialist Dex Horthy had to &quot;dig into the codebase [he] stopped reading three months ago&quot;, and was left with no choice but to re-write his application from scratch. The China-smashing bull I let loose in April has returned...</p>
+<p>So, if we trace this story, we've gone from deeply enjoying the development experience—learning, growing, understanding—in control of the machine, to an alienated process, where you slop-boss a little to close to the sun and and crash out.</p>
+<p><picture><source type="image/avif" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fgirl-boss-lyric.jpeg&width=580&format=avif&via=transform"><source type="image/webp" srcset="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fgirl-boss-lyric.jpeg&width=580&format=webp&via=transform"><img loading="lazy" decoding="async" src="/.11ty/image/?src=content%2Fwriting%2Fwhy_i_started_and_stopped_building_a_mobile_app%2Fgirl-boss-lyric.jpeg&width=580&format=jpeg&via=transform" alt="CDN media" width="580" height="343"></picture></p>
+<p>Clearly, there's a sensible middle ground—a light software factory—where you appropriately constrain your machines, understand the code and care about long-term maintainability, receiving the promised productivity boost of LLMs without the code descending into slopghetti.</p>
+<h4 id="3-its-ok-to-mourn-the-lost-joy">3. It's OK to mourn the lost joy</h4>
+<p>But what's been lost? How has our process of creation changed, and how does that effect our relationship with the product we're building?</p>
+<p>Consider an artisanal clocksmith. They put a little piece of their soul into each time-piece they craft, enraptured in the <em>process</em> of creation. But equally, that clocksmith also derives immense joy from the <em>product</em> of their labour: the knowledge that somebody out there will be using the clock they built for time immemorial. As Marx puts it, there's a pleasure in the knowledge that you're &quot;satisfying another man's need&quot;.</p>
+<p>To truly enjoy your work, you need <em>both</em> these aspects: the joy of the <em>process</em> and a sense of satisfaction in delivering the <em>product</em>. But, depending on your temperament, different folks may place a stronger emphasis on one side.</p>
+<p>Typically, before LLMs, nerdy programmers lean towards process. They just <em>love</em> the act of solving knotty technical problems. They're emotionally invested in the quality of their codebase: they've spent hours painstakingly chipping away at it's coal-face, honing it's idiosyncrasies in the image of it's maker. So, given this inherent joy-<em>through</em>-process, these developers can be ambivalent about the actual <em>product</em> that's being delivered. As long as there's an interesting problem to solve, they're happy.</p>
+<p>From this perspective, perhaps grandiosely, these pre-LLM developers mirror the protagonist of Camus' <em>The Myth of Sisyphus</em>. While your ultimate task may be pointless—condemned to forever push a boulder up to the top of the hill, and then watch it fall back down to the bottom every evening—there's a certain joy in the <em>struggle</em> of the task. And struggle begets joy. We are told to &quot;imagine Sisyphus smiling&quot;.</p>
+<p>There's a joy to solving difficult technical problems—a joy in getting lost in the weeds for hours, using your own ingenuity to escape.</p>
+<p>But with LLM-assistance, the site of the struggle has shifted for many technical jobs. It's easier to fix bugs. You're now abstracted away from the detail of the development process, reasoning about systems, architecture, sweeping logic, rather than wrestling through the granular details of the development process. Maybe this is brilliant—we can focus on higher-order thinking. But, as Camus' absurdist fable hints, a diminished struggle implies diminished joy. And it's OK to mourn that loss.</p>
+<h4 id="4-stay-laser-focused-on-the-why">4. Stay laser-focused on the 'why'</h4>
+<p>Finally, returning to that definition of meaningful work—joy from the process; satisfaction in the output—if LLMs steal some of the joy-through-struggle that you get from the <em>process</em> of development, then necessarily, the <em>why</em> of what you're making starts to form a larger part of what it means to do enjoyable, non-alienated technical work.</p>
+<p>So, in this age of slop-wading, programmers are learning a fact that's long been known to any product-minded individual: the code was never the hard part. <em>What</em> you build, and the <em>why</em> behind it matters more than ever.</p>
+<p>With that said, I'm pleased to be <a href="https://github.com/oliverkiranbrown/murmr-mobile-app">open-sourcing the repositories</a> for <em>murmr</em>—an app to get you off your phone and socialising in-person. It's been quite the journey—learning how to slop, appropriately in this new era of programming—but I'm proud of what I've built and most importantly, the <em>why</em> behind it.</p>
+<section class="footnotes" role="doc-endnotes">
+<h2 class="footnotes-title" id="footnotes">Footnotes</h2>
+<ol class="footnotes-list">
+<li id="fn:1" class="footnote-item" role="doc-endnote"><p>Instagram has started to add <a href="https://about.instagram.com/blog/announcements/reels-algorithm-control">some level of user customisability</a>, but stayed clear of any change to the core of the <a href="https://irihs.ihs.ac.at/id/eprint/7369/11/wiesboeck-wang-et-al-2026-addict-addictive-design-digutal-consumer-technologies.pdf#:~:text=Our%20two%20case,Our%20two%20case&amp;text=In%20concrete%20terms%2C,40%20high-risk%20elements.">addictive design patterns</a>. <a href="#fnref:1" class="footnote-backref" role="doc-backlink" aria-label="Return to the text">↩︎</a></p>
+</li>
+<li id="fn:2" class="footnote-item" role="doc-endnote"><p>And I wrote about the process <a href="/writing/deploying_nextjs_site_to_vps/">here</a> <a href="#fnref:2" class="footnote-backref" role="doc-backlink" aria-label="Return to the text">↩︎</a></p>
+</li>
+<li id="fn:3" class="footnote-item" role="doc-endnote"><p>For an excellent guide to reasoned AI-criticism, have a gander at <a href="https://craphound.com/category/reversecentaur/">The Reverse Centaur's Guide to Life After AI</a>, it slaps! <a href="#fnref:3" class="footnote-backref" role="doc-backlink" aria-label="Return to the text">↩︎</a></p>
+</li>
+<li id="fn:4" class="footnote-item" role="doc-endnote"><p>On reflection, it was the veritable quite before the shattering storm of '<a href="https://en.wikipedia.org/wiki/Black_October_%28information_security%29">Black October</a>', when people really woke up to the power of LLM + coding harness. <a href="#fnref:4" class="footnote-backref" role="doc-backlink" aria-label="Return to the text">↩︎</a></p>
+</li>
+<li id="fn:5" class="footnote-item" role="doc-endnote"><p>Firstly, further market research uncovered some practically identical competitors, like <a href="https://venga.app">Venga</a> and <a href="https://partiful.com">Partiful</a> (how had I not found them before!!!), proving that while the <em>idea</em> was a good one, others had got there first. And while the gap of an open-source alternative without surveillance remained, the material function of the app was already existed, reducing that 'first-to-market' incentive.</p>
+<p>Secondly, I'd bought a dirt-cheap, second-hand android and spare phone-number for (a) testing and (b) developing the WhatsApp bridge experience. But the phone's OS was too old to support the tools I needed so I needed to buy a <em>third phone</em>, ridiculous!</p>
+<p>Finally, sweet Bristol summer had landed and being outside, away from screens felt right... <a href="#fnref:5" class="footnote-backref" role="doc-backlink" aria-label="Return to the text">↩︎</a></p>
+</li>
+<li id="fn:6" class="footnote-item" role="doc-endnote"><p>But just keep an eye on that token bill! When VC-funding dries up and investors demand a return, you'll face the <em>real</em> costs of running these LLMs. So, regardless of whether you pay full-wack for the latest and greatest from an American frontier lab, or count your pennies using a cut-throat inference provider running open-weight Chinese models on sovereign GPUs, you'll have to pay those <em>real</em> electricity and water costs <em>somehow</em>. <a href="#fnref:6" class="footnote-backref" role="doc-backlink" aria-label="Return to the text">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+
+				</heading-anchors>
+			</main>
+		</div>
+		<footer style="text-align: center; padding: 2em 0; font-size: 0.9rem;">
+			<p style="margin: 0; font-weight: bold; padding-bottom: .5em;">Oliver Kiran Brown</p>
+			<div style="margin-top: 0.5em; gap: 1em; display:flex; justify-content: center; margin: 0 auto;" class="nav-item">
+				<a href="/">About</a>
+				<a href="https://oliverkiranbrown.com/drum_sequencer/">Groove!</a>
+				<a href="/notes/">Notes</a>
+				
+				<a href="https://cal.com/oliver-brown-krqmtl?redirect=true">Meet</a>
+			</div>
+			<p style="margin-top: 0.5em; font-size: 0.8em;">
+				<em>Built with <a href="https://www.11ty.dev/">Eleventy v3.1.2</a></em>
+			</p>
+		</footer>
+
+		<!-- This page `/writing/why_i_started_and_stopped_building_a_mobile_app/` was built on 2026-12-21T23:23:53.882Z -->
+		<script type="module" src="/dist/pWUdqv-DQf.js"></script>
+	</body>
+</html>
