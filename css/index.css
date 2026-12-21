@@ -329,16 +329,8 @@ mjx-container[display] { display: inline-flex; overflow-x: auto; overflow-y: hid
 /* JavaScript takes over the bottom list once the notes live inline */
 .js-footnotes .footnotes { display: none; }
 
-/* On a wide screen, show the notes in the margin like the reference site */
-@media (min-width: 1440px) {
-	.sidenote {
-		clear: right;
-		display: block;
-		float: right;
-		margin: 0 calc(-300px - 2.5rem) 0.5rem 0;
-		width: 300px;
-	}
-}
+/* A note always renders inside the reading column, directly beneath the
+   reference it annotates — never floated into the right-hand margin. */
 
 /* Home Image */
 .photo-frame { position: relative; display: inline-block; }

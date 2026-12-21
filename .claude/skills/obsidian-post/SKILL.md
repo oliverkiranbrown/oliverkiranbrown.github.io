@@ -93,6 +93,18 @@ Remote images do work — the build fetches and optimises them — but that need
 
 Optional: if an image has a white background and the page background is not white, `./dewhite.sh content/writing/<slug>` recolours near-white pixels to the page colour. Set `TARGET_COLOR` in the script to the current `--background-color` first. The background is currently white, so this is usually unnecessary.
 
+### Video
+
+The image transform only rewrites `<img>`, so it neither optimises nor copies a `<video>` clip — an `<img>`-style relative `src` on a `<source>` would 404. The build instead passthrough-copies `content/**/*.mp4` verbatim (`eleventy.config.js`), keeping the folder structure, so a clip kept beside its post resolves at the post's own URL:
+
+```html
+<video autoplay loop muted playsinline width="100%">
+  <source src="./clip.mp4" type="video/mp4">
+</video>
+```
+
+Convert a screen recording — or a heavy `.gif` — to `.mp4`, e.g. `ffmpeg -i in.gif -pix_fmt yuv420p -movflags +faststart out.mp4`. A `.gif` written as an `![…](./x.gif)` *is* picked up by the transform (eleventy-img emits animated `webp` and `gif`), but it is a far larger, banded format for anything longer than a very short loop; prefer `.mp4` unless the clip is tiny.
+
 ## 3. Footnotes ⚙️
 
 Keep writing them exactly as Obsidian does — no conversion needed:
@@ -143,6 +155,7 @@ npm start                                  # or serve it and click around
 Then check the built page rather than the source:
 
 - every image resolved, and its `<img>` has a `srcset` — that is the signal the image transform picked it up
+- any `<video>` clip reached the output too — the transform does not cover video, so confirm the `.mp4` sits beside the built `index.html` (and plays)
 - tapping a footnote reference expands the note in place, and nothing jumped to the bottom of the page
 - no leftover `[[`, `==`, `%%`, `^id` or `]](` anywhere in the output
 - no `<br>` in the middle of a sentence
