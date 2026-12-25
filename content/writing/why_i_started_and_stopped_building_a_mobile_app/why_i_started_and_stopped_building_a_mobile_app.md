@@ -185,7 +185,7 @@ Clearly, there's a sensible middle ground—a light software factory—where you
 
 But what's been lost? How has our process of creation changed, and how does that effect our relationship with the product we're building?
 
-Consider an artisanal clocksmith. They put a little piece of their soul into each time-piece they craft, enraptured in the *process* of creation. But equally, that clocksmith also derives immense joy from the *product* of their labour: the knowledge that somebody out there will be using the clock they built for time immemorial. As Marx puts it, there's a pleasure in the knowledge that you're "satisfying another man's need".
+Consider an artisanal clocksmith. They put a little piece of their soul into each time-piece they craft, enraptured in the *process* of creation. But equally, that clocksmith also derives immense joy from the *product* of their labour: the knowledge that somebody out there will be using the clock they built for time immemorial. As Marx puts it, there's a pleasure in the knowledge that you've ["satisfied a human need by my work"](https://www.marxists.org/archive/marx/works/1844/james-mill/) — the *Comments on James Mill*, written in 1844.
 
 To truly enjoy your work, you need *both* these aspects: the joy of the *process* and a sense of satisfaction in delivering the *product*. But, depending on your temperament, different folks may place a stronger emphasis on one side.
 
