@@ -22,15 +22,24 @@
 	--text-color-link-visited: var(--gray5);
 
 	--font-family-monospace: "Areal Mono", Consolas, Menlo, Monaco, monospace;
-	--font-family: "Areal", apple-system, "Helvetica Neue", Arial, sans-serif;
+	--font-family: "Mallos Serif", Georgia, "Times New Roman", serif;
 	--font-family-title: "BionixFat", var(--font-family);
 }
 
+/* Body — Mallos Serif, the variable serif used across docs.earendil.com */
 @font-face {
-	font-family: "Areal";
-	src: url("/fonts/ABCArealSuperfamilyVariable.woff2") format("woff2");
-	font-weight: 400;
+	font-family: "Mallos Serif";
+	src: url("/fonts/MallosSerifVariable.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Mallos Serif";
+	src: url("/fonts/MallosSerifItalicVariable.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
 	font-display: swap;
 }
 
@@ -55,7 +64,7 @@
 html, body {
 	margin: 0 auto;
 	padding: 0;
-	font-family: var(--font-family-monospace);
+	font-family: var(--font-family);
 	font-size: 1rem;
 	line-height: 1.6;
 	color: var(--text-color);
