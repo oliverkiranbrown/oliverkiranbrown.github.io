@@ -26,7 +26,7 @@
 	--font-family-title: "BionixFat", var(--font-family);
 }
 
-/* Body — Mallos Serif, the variable serif used across docs.earendil.com */
+/* Prose — Mallos Serif, the variable serif used across docs.earendil.com */
 @font-face {
 	font-family: "Mallos Serif";
 	src: url("/fonts/MallosSerifVariable.woff2") format("woff2");
@@ -64,13 +64,25 @@
 html, body {
 	margin: 0 auto;
 	padding: 0;
-	font-family: var(--font-family);
+	font-family: var(--font-family-monospace);
 	font-size: 1rem;
 	line-height: 1.6;
 	color: var(--text-color);
 	background-color: var(--background-color);
 }
 html { overflow-y: scroll; }
+
+/* The serif is for the writing itself. Everything around it — header, nav,
+   footer, post lists, metadata, tag controls, next/prev links — keeps the
+   original monospace so the chrome still reads as UI. */
+.top-bar, footer,
+.postlist, .postlist-list, .postlist-item, .postlist-link, .postlist-date, .post-number,
+.post-metadata, .post-tags, .post-tag,
+.links-nextprev,
+#tag-filter-container, .tag-checkbox, .tag-filter-label, .tag-filter-dropdown {
+	font-family: var(--font-family-monospace);
+}
+main { font-family: var(--font-family); }
 
 .wrapper { max-width: 40em; margin: 0 auto; padding: 1em; }
 .visually-hidden { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
