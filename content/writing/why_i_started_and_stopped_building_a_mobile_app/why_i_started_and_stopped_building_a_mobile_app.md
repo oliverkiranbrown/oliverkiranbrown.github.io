@@ -143,7 +143,7 @@ But then to go back in and fix it? Before, the codebase was this little baby—I
 In this search to increase my 'productivity', I'd divorced myself from my own work. And—perhaps necessarily—my intrinsic motivation to deliver this side-project just *collapsed*. While shitting out 30 features in a month might have felt efficient at the time, it introduced a carelessness into the codebase which would take serious work to clean out. This, combined with some other factors[^5], ground progress to a halt.
 ## My Lessons
 
-I'm a materialist. So, while job satisfaction is important, the moanings and moral aggrandisement of a disgruntled developer are ultimately subordinate to the tangible value a product delivers. So, if an LLM, post-trained on verifiable rewards inside a coding harness can help to deliver that value faster, then perhaps there's cause for celebration.
+I'm a materialist. So, while job satisfaction is important, the moanings and moral aggrandisement of a disgruntled developer are ultimately subordinate to the tangible value a product delivers. So, if an LLM, post-trained on [verifiable rewards](https://arxiv.org/abs/2501.19393) inside a coding harness can help to deliver that value faster, then perhaps there's cause for celebration.
 
 But, if wielded without thought, these slop-cannons can rot a codebase from the inside. If you keep on pasting sticking-plasters over wounds with one hand, whilst gashing new wounds open with the other, then these patches *just* accumulate. Too many and your application could self-implode from heat-exhaustion! So, the question becomes *how* should we use these tools?
 
