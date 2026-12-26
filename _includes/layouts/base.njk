@@ -9,7 +9,6 @@
 		{#- Body font: preload so the serif is ready before first paint #}
 		<link rel="preload" href="/fonts/MallosSerifVariable.woff2" as="font" type="font/woff2" crossorigin>
 		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
-		<script src="node_modules/MathJax/es5/tex-chtml.js" id="MathJax-script" async></script>
 		
 		{#- 						Trying to fix code css issues  #}
 		{#- <link href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism.css" rel="stylesheet" /> #}
@@ -47,10 +46,7 @@
 		{#- Inline footnotes: tap a reference to expand the note next to it #}
 		<script>{% include "js/footnotes.js" %}</script>
 
-		{#- Add an extra font for the home link#}
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=DM+Serif+Text&display=swap" rel="stylesheet">
+		{#- Fonts: all four faces are self-hosted from /fonts (see css/index.css). #}
 
 		{#- Load MathJax #}
 		<script>
