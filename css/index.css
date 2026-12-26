@@ -72,17 +72,22 @@ html, body {
 }
 html { overflow-y: scroll; }
 
-/* The serif is for the writing itself. Everything around it — header, nav,
-   footer, post lists, metadata, tag controls, next/prev links — keeps the
-   original monospace so the chrome still reads as UI. */
+/* Type pairing: Areal Mono carries the chrome and every heading, Mallos
+   Serif is reserved for body copy. Header, nav, footer, post lists,
+   metadata, tag controls, next/prev links and alert labels stay monospace
+   so navigation reads as navigation instead of prose. */
 .top-bar, footer,
 .postlist, .postlist-list, .postlist-item, .postlist-link, .postlist-date, .post-number,
 .post-metadata, .post-tags, .post-tag,
 .links-nextprev,
-#tag-filter-container, .tag-checkbox, .tag-filter-label, .tag-filter-dropdown {
+#tag-filter-container, .tag-checkbox, .tag-filter-label, .tag-filter-dropdown,
+.markdown-alert-title {
 	font-family: var(--font-family-monospace);
 }
 main { font-family: var(--font-family); }
+/* …but headings stay monospace too, so only the paragraphs themselves are
+   set in the serif and a page title never fights the list underneath it. */
+main :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-family-monospace); }
 
 .wrapper { max-width: 40em; margin: 0 auto; padding: 1em; }
 .visually-hidden { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
