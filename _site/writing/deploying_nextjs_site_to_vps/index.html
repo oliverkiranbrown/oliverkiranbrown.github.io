@@ -6,6 +6,7 @@
 		<title>Deploying a Next.js site to a VPS</title>
 		<meta name="description" content="First steps into the world of web development.">
 		<link rel="icon" href="/img/favicon.png">
+		<link rel="preload" href="/fonts/MallosSerifVariable.woff2" as="font" type="font/woff2" crossorigin="">
 		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="KINOBI">
 		<script src="node_modules/MathJax/es5/tex-chtml.js" id="MathJax-script" async=""></script>
 		
@@ -36,15 +37,24 @@
 	--text-color-link-visited: var(--gray5);
 
 	--font-family-monospace: "Areal Mono", Consolas, Menlo, Monaco, monospace;
-	--font-family: "Areal", apple-system, "Helvetica Neue", Arial, sans-serif;
+	--font-family: "Mallos Serif", Georgia, "Times New Roman", serif;
 	--font-family-title: "BionixFat", var(--font-family);
 }
 
+/* Prose — Mallos Serif, the variable serif used across docs.earendil.com */
 @font-face {
-	font-family: "Areal";
-	src: url("/fonts/ABCArealSuperfamilyVariable.woff2") format("woff2");
-	font-weight: 400;
+	font-family: "Mallos Serif";
+	src: url("/fonts/MallosSerifVariable.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Mallos Serif";
+	src: url("/fonts/MallosSerifItalicVariable.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
 	font-display: swap;
 }
 
@@ -76,6 +86,23 @@ html, body {
 	background-color: var(--background-color);
 }
 html { overflow-y: scroll; }
+
+/* Type pairing: Areal Mono carries the chrome and every heading, Mallos
+   Serif is reserved for body copy. Header, nav, footer, post lists,
+   metadata, tag controls, next/prev links and alert labels stay monospace
+   so navigation reads as navigation instead of prose. */
+.top-bar, footer,
+.postlist, .postlist-list, .postlist-item, .postlist-link, .postlist-date, .post-number,
+.post-metadata, .post-tags, .post-tag,
+.links-nextprev,
+#tag-filter-container, .tag-checkbox, .tag-filter-label, .tag-filter-dropdown,
+.markdown-alert-title {
+	font-family: var(--font-family-monospace);
+}
+main { font-family: var(--font-family); }
+/* …but headings stay monospace too, so only the paragraphs themselves are
+   set in the serif and a page title never fights the list underneath it. */
+main :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-family-monospace); }
 
 .wrapper { max-width: 40em; margin: 0 auto; padding: 1em; }
 .visually-hidden { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
@@ -713,7 +740,7 @@ A   www   your.vps.ip</code></pre>
 			</p>
 		</footer>
 
-		<!-- This page `/writing/deploying_nextjs_site_to_vps/` was built on 2026-12-21T23:37:54.496Z -->
+		<!-- This page `/writing/deploying_nextjs_site_to_vps/` was built on 2026-12-26T12:19:57.427Z -->
 		<script type="module" src="/dist/pWUdqv-DQf.js"></script>
 	</body>
 </html>
