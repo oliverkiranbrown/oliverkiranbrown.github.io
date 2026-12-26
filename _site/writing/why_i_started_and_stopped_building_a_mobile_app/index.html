@@ -6,6 +6,7 @@
 		<title>Why I started (and stopped) building a mobile app</title>
 		<meta name="description" content="What I&#39;ve spent much time this year building, how agentic development affected the process / me and some lessons learned">
 		<link rel="icon" href="/img/favicon.png">
+		<link rel="preload" href="/fonts/MallosSerifVariable.woff2" as="font" type="font/woff2" crossorigin="">
 		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="KINOBI">
 		<script src="node_modules/MathJax/es5/tex-chtml.js" id="MathJax-script" async=""></script>
 		
@@ -36,15 +37,24 @@
 	--text-color-link-visited: var(--gray5);
 
 	--font-family-monospace: "Areal Mono", Consolas, Menlo, Monaco, monospace;
-	--font-family: "Areal", apple-system, "Helvetica Neue", Arial, sans-serif;
+	--font-family: "Mallos Serif", Georgia, "Times New Roman", serif;
 	--font-family-title: "BionixFat", var(--font-family);
 }
 
+/* Prose — Mallos Serif, the variable serif used across docs.earendil.com */
 @font-face {
-	font-family: "Areal";
-	src: url("/fonts/ABCArealSuperfamilyVariable.woff2") format("woff2");
-	font-weight: 400;
+	font-family: "Mallos Serif";
+	src: url("/fonts/MallosSerifVariable.woff2") format("woff2");
+	font-weight: 400 700;
 	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Mallos Serif";
+	src: url("/fonts/MallosSerifItalicVariable.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
 	font-display: swap;
 }
 
@@ -76,6 +86,23 @@ html, body {
 	background-color: var(--background-color);
 }
 html { overflow-y: scroll; }
+
+/* Type pairing: Areal Mono carries the chrome and every heading, Mallos
+   Serif is reserved for body copy. Header, nav, footer, post lists,
+   metadata, tag controls, next/prev links and alert labels stay monospace
+   so navigation reads as navigation instead of prose. */
+.top-bar, footer,
+.postlist, .postlist-list, .postlist-item, .postlist-link, .postlist-date, .post-number,
+.post-metadata, .post-tags, .post-tag,
+.links-nextprev,
+#tag-filter-container, .tag-checkbox, .tag-filter-label, .tag-filter-dropdown,
+.markdown-alert-title {
+	font-family: var(--font-family-monospace);
+}
+main { font-family: var(--font-family); }
+/* …but headings stay monospace too, so only the paragraphs themselves are
+   set in the serif and a page title never fights the list underneath it. */
+main :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-family-monospace); }
 
 .wrapper { max-width: 40em; margin: 0 auto; padding: 1em; }
 .visually-hidden { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
@@ -599,6 +626,7 @@ pre[class*="language-diff-"] {
 <p>So, in this age of slop-wading, programmers are learning a fact that's long been known to any product-minded individual: the code was never the hard part. <em>What</em> you build, and the <em>why</em> behind it matters more than ever.</p>
 <p>With that said, I'm pleased to be <a href="https://github.com/oliverkiranbrown/murmr-mobile-app">open-sourcing the repositories</a> for <em>murmr</em>—an app to get you off your phone and socialising in-person. It's been quite the journey—learning how to slop, appropriately in this new era of programming—but I'm proud of what I've built and most importantly, the <em>why</em> behind it.</p>
 <section class="footnotes" role="doc-endnotes">
+<h2 class="footnotes-title" id="footnotes">Footnotes</h2>
 <ol class="footnotes-list">
 <li id="fn:1" class="footnote-item" role="doc-endnote"><p>Instagram has started to add <a href="https://about.instagram.com/blog/announcements/reels-algorithm-control">some level of user customisability</a>, but stayed clear of any change to the core of the <a href="https://irihs.ihs.ac.at/id/eprint/7369/11/wiesboeck-wang-et-al-2026-addict-addictive-design-digutal-consumer-technologies.pdf#:~:text=Our%20two%20case,Our%20two%20case&amp;text=In%20concrete%20terms%2C,40%20high-risk%20elements.">addictive design patterns</a>. <a href="#fnref:1" class="footnote-backref" role="doc-backlink" aria-label="Return to the text">↩︎</a></p>
 </li>
@@ -635,7 +663,7 @@ pre[class*="language-diff-"] {
 			</p>
 		</footer>
 
-		<!-- This page `/writing/why_i_started_and_stopped_building_a_mobile_app/` was built on 2026-12-21T23:37:54.498Z -->
+		<!-- This page `/writing/why_i_started_and_stopped_building_a_mobile_app/` was built on 2026-12-26T12:19:57.427Z -->
 		<script type="module" src="/dist/pWUdqv-DQf.js"></script>
 	</body>
 </html>
