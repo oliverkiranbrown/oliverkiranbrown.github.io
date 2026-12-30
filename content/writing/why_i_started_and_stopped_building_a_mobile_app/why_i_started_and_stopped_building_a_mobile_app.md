@@ -187,7 +187,7 @@ Clearly, there's a sensible middle ground—a light software factory—where you
 
 But what's been lost? How has our process of creation changed, and how does that effect our relationship with the product we're building?
 
-Consider an artisanal clocksmith. They put a little piece of their soul into each time-piece they craft, enraptured in the *process* of creation. But equally, that clocksmith also derives immense joy from the *product* of their labour: the knowledge that somebody out there will be using the clock they built for time immemorial. As Marx puts it, there's a pleasure in the knowledge that you've ["satisfied a human need by my work"](https://www.marxists.org/archive/marx/works/1844/james-mill/) — the *Comments on James Mill*, written in 1844.
+Consider an artisanal clocksmith. They put a little piece of their soul into each time-piece they craft, enraptured in the *process* of creation. But equally, that clocksmith also derives immense joy from the *product* of their labour: the knowledge that somebody out there will be using the clock they built for time immemorial. As Marx puts it, there's a pleasure in the knowledge that you're [satisfying another man's need](https://www.marxists.org/archive/marx/works/1844/james-mill/).
 
 To truly enjoy your work, you need *both* these aspects: the joy of the *process* and a sense of satisfaction in delivering the *product*. But, depending on your temperament, different folks may place a stronger emphasis on one side.
 
@@ -207,7 +207,7 @@ So, in this age of slop-wading, programmers are learning a fact that's long been
 With that said, I'm pleased to be [open-sourcing the repositories](https://github.com/oliverkiranbrown/murmr-mobile-app) for *murmr*—an app to get you off your phone and socialising in-person. It's been quite the journey—learning how to slop, appropriately in this new era of programming—but I'm proud of what I've built and most importantly, the *why* behind it.
 
 [^1]: Instagram has started to add [some level of user customisability](https://about.instagram.com/blog/announcements/reels-algorithm-control), but stayed clear of any change to the core of the [addictive design patterns](https://irihs.ihs.ac.at/id/eprint/7369/11/wiesboeck-wang-et-al-2026-addict-addictive-design-digutal-consumer-technologies.pdf#:~:text=Our%20two%20case,Our%20two%20case&text=In%20concrete%20terms%2C,40%20high-risk%20elements.).
-[^2]: Checkout [this blogpost](/writing/deploying_nextjs_site_to_vps/) for a write-up of the process [here](/writing/deploying_nextjs_site_to_vps/)
+[^2]: Checkout [this blogpost](/writing/deploying_nextjs_site_to_vps/) for a write-up of the process.
 [^3]: For an excellent guide to reasoned AI-criticism, have a gander at [The Reverse Centaur's Guide to Life After AI](https://craphound.com/category/reversecentaur/), it slaps! 
 [^4]: On reflection, it was the veritable quite before the shattering storm of '[Black October](https://en.wikipedia.org/wiki/Black_October_%28information_security%29)', when people really woke up to the power of LLM + coding harness.
 [^5]: Firstly, further market research uncovered some practically identical competitors, like [Venga](https://venga.app) and [Partiful](https://partiful.com) (how had I not found them before!!!), proving that while the *idea* was a good one, others had got there first. And while the gap of an open-source alternative without surveillance remained, the material function of the app already existed, reducing that 'first-to-market' incentive.
