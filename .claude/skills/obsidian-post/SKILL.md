@@ -162,7 +162,7 @@ Then check the built page rather than the source:
 - no leftover `[[`, `==`, `%%`, `^id` or `]](` anywhere in the output
 - no `<br>` in the middle of a sentence
 
-One caveat: `npm start` writes into `_site/`, and `_site/` is tracked in git in this repository. Tidy up afterwards with `git checkout -- _site`.
+One caveat: `npm start` writes into `_site/`, which is build output and is gitignored in this repository — there is nothing to tidy up or commit.
 
 ## 6. Committing
 
@@ -175,5 +175,5 @@ Then ask before pushing — and check where you are first:
 
 - `git branch --show-current`. On a branch other than `main`, pushing the branch publishes nothing, so offer a PR instead (`gh pr create`).
 - **Pushing to `main` deploys the live site**, because `.github/workflows/deploy-to-ghpages.yml` runs on every push to `main`. Confirm with the user before doing it, and never force-push `main`.
-- **Never commit `_site/`.** It is tracked here but it is build output, and a stray `npm start` leaves it dirty — `git checkout -- _site` restores it. Stage only the paths you actually added or changed.
+- **Never commit `_site/`, `.cache/` or `node_modules/`.** They are gitignored build output and dependencies, regenerated on demand. Stage only the paths you actually added or changed.
 
