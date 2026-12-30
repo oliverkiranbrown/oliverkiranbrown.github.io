@@ -5,45 +5,52 @@ on:
     branches:
       - main
 
+# Queue deploys to the same branch rather than cancelling them mid-publish, so
+# the `gh-pages` branch is never left half-written.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: "18"
+          # `sharp` (used by @11ty/eleventy-img) requires Node >= 20.9.0.
+          # Node 24 is the current LTS on GitHub-hosted runners.
+          node-version: "24"
+          # Built-in npm download cache; replaces the manual ~/.npm cache step.
+          cache: npm
 
-      - name: Persist npm cache
-        uses: actions/cache@v3
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package.json') }}
-
-      - name: Persist Eleventy .cache
-        uses: actions/cache@v3
+      - name: Persist Eleventy fetch cache
+        uses: actions/cache@v6
         with:
           path: ./.cache
-          key: ${{ runner.os }}-eleventy-fetch-cache
+          key: ${{ runner.os }}-eleventy-fetch-${{ hashFiles('package-lock.json', 'eleventy.config.js') }}
+          restore-keys: |
+            ${{ runner.os }}-eleventy-fetch-
 
-      - run: npm install
-      - run: npm run build-ghpages
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build-ghpages
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
         if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./_site
           publish_branch: gh-pages
           clean: true
-          # Fixes for YOUR case:
           enable_jekyll: false
           cname: oliverkiranbrown.com
-          force_orphan: true  # clean branch deploy
+          force_orphan: true
