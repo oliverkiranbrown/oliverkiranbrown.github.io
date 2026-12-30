@@ -50,7 +50,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./_site
           publish_branch: gh-pages
-          clean: true
           enable_jekyll: false
           cname: oliverkiranbrown.com
           force_orphan: true
