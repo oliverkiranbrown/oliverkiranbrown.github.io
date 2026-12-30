@@ -4,18 +4,24 @@ on:
   push:
     branches:
       - main
+  # Allows re-deploying the live site from the Actions tab without a commit.
+  workflow_dispatch:
 
-# Queue deploys to the same branch rather than cancelling them mid-publish, so
-# the `gh-pages` branch is never left half-written.
+# One Pages deployment at a time. Never cancel one that is mid-publish.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: pages
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
+  build:
+    name: Build
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      pages: read
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -26,7 +32,7 @@ jobs:
           # `sharp` (used by @11ty/eleventy-img) requires Node >= 20.9.0.
           # Node 24 is the current LTS on GitHub-hosted runners.
           node-version: "24"
-          # Built-in npm download cache; replaces the manual ~/.npm cache step.
+          # Built-in npm download cache; replaces a manual ~/.npm cache step.
           cache: npm
 
       - name: Persist Eleventy fetch cache
@@ -40,16 +46,31 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
+      - name: Build site
         run: npm run build-ghpages
 
-      - name: Deploy
-        if: github.ref == 'refs/heads/main'
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
-          publish_branch: gh-pages
-          enable_jekyll: false
-          cname: oliverkiranbrown.com
-          force_orphan: true
+          path: ./_site
+
+  deploy:
+    name: Deploy
+    needs: build
+    # Guard against dispatching this workflow from a non-default branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
