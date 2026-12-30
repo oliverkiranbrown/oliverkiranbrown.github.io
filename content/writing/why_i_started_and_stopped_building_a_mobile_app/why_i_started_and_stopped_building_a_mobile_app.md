@@ -29,7 +29,7 @@ We settled on the name *murmr*. Think a murmuration of starlings. The idea is si
 
 ![murmuration 1](./murmuration-1.jpg)
 
-`Credit: https://sorensolkaer.shop/`
+Source: [Soren Solkaer](https://sorensolkaer.shop/)
 
 After a beautiful period of vision-alignment, the overarching goals were set. I then delved into research. What would a values-aligned tech-stack look like?
 
@@ -55,6 +55,8 @@ Tech companies have spent the last 20 years carefully constructing a walled gard
 Consider the modern chat applications. It's a maze. Some communities use Slack, others use Whatsapp; some friends message on Instagram, others on Facebook or Snapchat. The same concept—communication—split up into incompatible empires.
 
 ![Pasted image 20261122093147](./Pasted-image-20261122093147.png)
+
+Source: [Beeper Blog](https://blog.beeper.com/2020/06/09/the-universal-communication-bus-42dfb9a141ad/)
 
 So, when Microsoft's servers go down, stopping you from working; when a political storm disables your teams access; or when you want to leave social media but you simply can't because your friends stubbornly remain, you're at peril in these different scenarios because you've been lured into these walled gardens with no means of escape.
 
@@ -213,4 +215,4 @@ With that said, I'm pleased to be [open-sourcing the repositories](https://githu
     Secondly, I'd bought a dirt-cheap, second-hand android and spare phone-number for (a) testing and (b) developing the WhatsApp bridge experience. But the phone's OS was too old to support the tools I needed so I needed to buy a *third phone*, ridiculous! 
 
     Finally, sweet Bristol summer had landed and being outside, away from screens felt right...
-[^6]: But just keep an eye on that token bill! When VC-funding dries up and investors demand a return, you'll face the *real* costs of running these LLMs. So, regardless of whether you pay full-wack for the latest and greatest from an American frontier lab, or count your pennies using a cut-throat inference provider running open-weight Chinese models on sovereign GPUs, you'll have to pay those *real* electricity and water costs *somehow*.
+[^6]: But just keep an eye on that token bill! When VC-funding dries up and investors demand a return, you'll face the *real* costs of running these LLMs. So, regardless of whether you pay full-wack for the latest and greatest from an American frontier lab, or count your pennies using a cut-throat inference provider running open-weight Chinese models on sovereign GPUs, you'll have to pay those *real* electricity and water costs *somehow*, *someday*.
